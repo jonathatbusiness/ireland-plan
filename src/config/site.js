@@ -8,6 +8,7 @@ export const siteConfig = {
   url: "",
   indexingEnabled: true,
   socialImage: "/assets/og/home/plano-irlanda-home.webp",
+  googleAnalyticsId: "G-HG33TCBPLH",
 };
 
 export function absoluteUrl(path = "/") {

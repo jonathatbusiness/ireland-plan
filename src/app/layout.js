@@ -1,4 +1,5 @@
 import { DM_Sans, Merriweather } from "next/font/google";
+import Script from "next/script";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { siteConfig } from "@/config/site";
@@ -40,6 +41,22 @@ export default function RootLayout({ children }) {
       className={`${dmSans.variable} ${merriweather.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {siteConfig.googleAnalyticsId ? (
+          <>
+            <Script
+              src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.googleAnalyticsId}`}
+              strategy="afterInteractive"
+            />
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', '${siteConfig.googleAnalyticsId}');
+              `}
+            </Script>
+          </>
+        ) : null}
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
