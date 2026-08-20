@@ -14,13 +14,13 @@ export default function HomeHero() {
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-[1.15fr_0.85fr] md:items-center lg:px-8 lg:py-20">
         <Reveal variant="left">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[color:var(--orange-soft)]">
-            UM GUIA VIVO PARA MUDAR PARA A IRLANDA
+            UM GUIA VIVO PARA IMIGRAR PARA A IRLANDA
           </p>
           <h1 className="mt-5 max-w-3xl font-serif text-5xl font-bold leading-[1.05] md:text-7xl">
             Planejar primeiro.<br />Mudar melhor.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-white/82">
-            Informações práticas para famílias em que um dos cônjuges possui cidadania europeia e o outro não - da preparação ainda no Brasil à construção da vida na Irlanda.
+            Informações práticas para famílias em que um dos cônjuges possui cidadania europeia e o outro não - da preparação ainda no Brasil ao planejamento de residência, trabalho, moradia e vida na Irlanda.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link className="btn-primary justify-center" href="/categoria/planejamento">
@@ -34,7 +34,7 @@ export default function HomeHero() {
 
         <Reveal variant="right" delay={120} className="rounded-md border border-white/18 bg-white/8 p-6">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[color:var(--orange-soft)]">
-            JORNADA DA MUDANCA
+            JORNADA DA IMIGRAÇÃO
           </p>
           <ol className="mt-7 space-y-6">
             {steps.map(([title, text], index) => (

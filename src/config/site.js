@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: "Plano Irlanda",
   shortDescription:
-    "Um guia vivo para planejar uma mudança familiar para a Irlanda.",
+    "Um guia vivo para planejar a imigração familiar para a Irlanda.",
   author: "Jonatha Teixeira",
   locale: "pt_BR",
   language: "pt-BR",

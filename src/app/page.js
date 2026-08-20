@@ -9,25 +9,25 @@ import { absoluteUrl, siteConfig } from "@/config/site";
 import { getArticlesByCategory, getFeaturedArticles } from "@/lib/articles";
 
 export const metadata = {
-  title: "Morar na Irlanda com cidadania europeia | Plano Irlanda",
+  title: "Imigrar para Irlanda com cidadania europeia | Plano Irlanda",
   description:
-    "Guia prático para quem planeja morar na Irlanda com cidadania europeia e familiares não europeus. Informações sobre imigração, moradia, trabalho, cidades, escola e vida familiar.",
+    "Guia prático para quem planeja imigrar para Irlanda com cidadania europeia e familiares não europeus. Informações sobre residência, moradia, trabalho, cidades, escola e vida familiar.",
   alternates: {
     canonical: absoluteUrl("/"),
   },
   openGraph: {
-    title: "Plano Irlanda - Guia para morar na Irlanda em família",
+    title: "Plano Irlanda - Guia para imigrar para Irlanda em família",
     description:
-      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem construir uma nova vida na Irlanda.",
+      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem imigrar para Irlanda e construir uma nova vida no país.",
     locale: siteConfig.locale,
     type: "website",
     images: [siteConfig.socialImage],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Plano Irlanda - Guia para morar na Irlanda em família",
+    title: "Plano Irlanda - Guia para imigrar para Irlanda em família",
     description:
-      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem construir uma nova vida na Irlanda.",
+      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem imigrar para Irlanda e construir uma nova vida no país.",
     images: [siteConfig.socialImage],
   },
 };
@@ -58,7 +58,7 @@ export default function Home() {
             <p className="eyebrow">Comece por aqui</p>
             <h2 className="section-title mt-2">Comece por aqui</h2>
             <p className="mt-3 max-w-2xl text-[color:var(--text)]">
-              Os conteúdos fundamentais para entender como funciona uma mudança familiar para a Irlanda.
+              Os conteúdos fundamentais para entender como funciona uma imigração familiar para a Irlanda.
             </p>
             <div className="mt-8">
               <ArticleCard article={startArticle} featured />
@@ -74,16 +74,16 @@ export default function Home() {
           ))}
 
           <Reveal as="section" className="section-block" variant="up">
-            <h2 className="section-title">Planejando morar na Irlanda com cidadania europeia?</h2>
+            <h2 className="section-title">Planejando imigrar para Irlanda com cidadania europeia?</h2>
             <div className="mt-5 max-w-3xl space-y-5 text-lg leading-8 text-[color:var(--text)]">
               <p>
-                Ter cidadania de um país da União Europeia muda bastante o caminho para morar e trabalhar na Irlanda, mas uma mudança familiar envolve muito mais do que o direito de entrada no país.
+                Ter cidadania de um país da União Europeia muda bastante o caminho para imigrar, morar e trabalhar na Irlanda, mas uma mudança familiar envolve muito mais do que o direito de entrada no país.
               </p>
               <p>
-                Quando parte da família não possui cidadania europeia, entram no planejamento questões de residência, documentação, trabalho, moradia, escola, childcare, transporte e escolha da cidade. O Plano Irlanda organiza esses assuntos em guias independentes para facilitar a pesquisa e permitir que cada etapa seja revisada conforme as regras e a realidade do país mudam.
+                Quando parte da família não possui cidadania europeia, entram no planejamento questões de residência, documentação, trabalho, moradia, escola, childcare, transporte e escolha da cidade. O Plano Irlanda organiza esses assuntos em guias independentes para facilitar a pesquisa de quem quer imigrar para Irlanda com cidadania europeia e familiares não europeus.
               </p>
               <p>
-                Aqui você encontrará conteúdos sobre planejamento da mudança, imigração e residência, mercado de trabalho, aluguel, vida com crianças, cidades irlandesas e outras decisões práticas de quem pretende construir uma vida na Irlanda.
+                Aqui você encontrará conteúdos sobre planejamento da imigração, residência na Irlanda, mercado de trabalho, aluguel, vida com crianças, cidades irlandesas e outras decisões práticas de quem pretende construir uma vida no país.
               </p>
             </div>
             <Link className="btn-primary mt-7" href="/categoria/planejamento">
