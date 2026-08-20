@@ -5,9 +5,9 @@ export const siteConfig = {
   author: "Jonatha Teixeira",
   locale: "pt_BR",
   language: "pt-BR",
-  url: "",
+  url: "https://imigrar-irlanda.vercel.app",
   indexingEnabled: true,
-  socialImage: "/assets/og/home/plano-irlanda-home.webp",
+  socialImage: "/assets/og/home/plano-irlanda-home.png",
   googleAnalyticsId: "G-HG33TCBPLH",
 };
 
