@@ -1,36 +1,102 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Plano Irlanda
 
-## Getting Started
+Plano Irlanda is an editorial Next.js website for families planning a move to Ireland, especially when one family member is an EU citizen and other relatives are not.
 
-First, run the development server:
+The project is built as a living guide: structured articles, categories, sources, SEO metadata, and reusable editorial components are kept in code so the content can grow without introducing a CMS too early.
+
+## Stack
+
+- Next.js App Router
+- React
+- JavaScript
+- Tailwind CSS
+- React Icons
+- `next/font`
+
+## Main Structure
+
+```text
+src/
+  app/
+    artigos/[slug]/
+    categoria/[slug]/
+    sobre/
+  components/
+    article/
+    home/
+    layout/
+    ui/
+  config/
+  content/
+    articles/
+    authors/
+    categories.js
+  lib/
+```
+
+## Editorial System
+
+Articles live as individual JavaScript files in `src/content/articles/`.
+
+Each article includes:
+
+- slug
+- title and SEO metadata
+- excerpt
+- category
+- tags
+- author
+- publication and review dates
+- hero image path and alt text
+- sources
+- JSX content
+
+Reusable article components are exported from `src/components/article`, including tables, callouts, steps, checklists, images, links, FAQs, sources, and disclaimers.
+
+## SEO
+
+The site uses native Next.js metadata:
+
+- page metadata
+- dynamic article and category metadata
+- canonical URL preparation
+- Open Graph and Twitter cards
+- JSON-LD for Home, About, and articles
+- sitemap generation
+- robots configuration
+
+Global SEO settings live in `src/config/site.js`.
+
+Before production launch, set the real domain in:
+
+```js
+url: "https://your-domain.com"
+```
+
+## Development
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run lint:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Do not run production builds as a default validation step. Use `npm run build` only when build behavior must be verified.
 
-## Learn More
+## Content Notes
 
-To learn more about Next.js, take a look at the following resources:
+The `docs/` folder contains planning and editorial source material and is ignored by Git.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Generated OG images should be placed under `public/assets/og/` using the paths already referenced by the articles.

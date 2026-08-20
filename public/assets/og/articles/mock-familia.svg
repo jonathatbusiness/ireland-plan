@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Familia e criancas</title>
+  <desc id="desc">Formas abstratas representando familia e rotina.</desc>
+  <rect width="1200" height="750" fill="#f5f1e8"/>
+  <circle cx="385" cy="275" r="105" fill="#173f35"/>
+  <circle cx="590" cy="240" r="86" fill="#d9783d"/>
+  <circle cx="780" cy="295" r="78" fill="#587466"/>
+  <path d="M235 590 C290 455 465 420 595 455 C760 500 865 450 965 590 Z" fill="#315e50"/>
+  <rect x="280" y="605" width="640" height="36" rx="18" fill="#f0c3a7"/>
+</svg>

@@ -1,69 +1,98 @@
-import Image from "next/image";
+import Link from "next/link";
+import HomeHero from "@/components/home/HomeHero";
+import ArticleSection from "@/components/home/ArticleSection";
+import Sidebar from "@/components/home/Sidebar";
+import ArticleCard from "@/components/article/ArticleCard";
+import Reveal from "@/components/ui/Reveal";
+import { categories } from "@/content/categories";
+import { absoluteUrl, siteConfig } from "@/config/site";
+import { getArticlesByCategory, getFeaturedArticles } from "@/lib/articles";
+
+export const metadata = {
+  title: "Morar na Irlanda com cidadania europeia | Plano Irlanda",
+  description:
+    "Guia prático para quem planeja morar na Irlanda com cidadania europeia e familiares não europeus. Informações sobre imigração, moradia, trabalho, cidades, escola e vida familiar.",
+  alternates: {
+    canonical: absoluteUrl("/"),
+  },
+  openGraph: {
+    title: "Plano Irlanda - Guia para morar na Irlanda em família",
+    description:
+      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem construir uma nova vida na Irlanda.",
+    locale: siteConfig.locale,
+    type: "website",
+    images: [siteConfig.socialImage],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Plano Irlanda - Guia para morar na Irlanda em família",
+    description:
+      "Planejamento prático para famílias com cidadão europeu e familiares não europeus que querem construir uma nova vida na Irlanda.",
+    images: [siteConfig.socialImage],
+  },
+};
 
 export default function Home() {
+  const featuredArticles = getFeaturedArticles();
+  const startArticle = getArticlesByCategory("planejamento")[0];
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    description: siteConfig.shortDescription,
+    inLanguage: siteConfig.language,
+    ...(siteConfig.url ? { url: siteConfig.url } : {}),
+    creator: {
+      "@type": "Person",
+      name: siteConfig.author,
+    },
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <HomeHero />
+      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[minmax(0,3fr)_minmax(260px,1fr)] lg:px-8">
+        <div>
+          <Reveal as="section" variant="up">
+            <p className="eyebrow">Comece por aqui</p>
+            <h2 className="section-title mt-2">Comece por aqui</h2>
+            <p className="mt-3 max-w-2xl text-[color:var(--text)]">
+              Os conteúdos fundamentais para entender como funciona uma mudança familiar para a Irlanda.
+            </p>
+            <div className="mt-8">
+              <ArticleCard article={startArticle} featured />
+            </div>
+          </Reveal>
+
+          {categories.map((category) => (
+            <ArticleSection
+              key={category.id}
+              category={category}
+              articles={getArticlesByCategory(category.id)}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
+
+          <Reveal as="section" className="section-block" variant="up">
+            <h2 className="section-title">Planejando morar na Irlanda com cidadania europeia?</h2>
+            <div className="mt-5 max-w-3xl space-y-5 text-lg leading-8 text-[color:var(--text)]">
+              <p>
+                Ter cidadania de um país da União Europeia muda bastante o caminho para morar e trabalhar na Irlanda, mas uma mudança familiar envolve muito mais do que o direito de entrada no país.
+              </p>
+              <p>
+                Quando parte da família não possui cidadania europeia, entram no planejamento questões de residência, documentação, trabalho, moradia, escola, childcare, transporte e escolha da cidade. O Plano Irlanda organiza esses assuntos em guias independentes para facilitar a pesquisa e permitir que cada etapa seja revisada conforme as regras e a realidade do país mudam.
+              </p>
+              <p>
+                Aqui você encontrará conteúdos sobre planejamento da mudança, imigração e residência, mercado de trabalho, aluguel, vida com crianças, cidades irlandesas e outras decisões práticas de quem pretende construir uma vida na Irlanda.
+              </p>
+            </div>
+            <Link className="btn-primary mt-7" href="/categoria/planejamento">
+              Explorar todos os temas
+            </Link>
+          </Reveal>
         </div>
-      </main>
-    </div>
+        <Sidebar featuredArticles={featuredArticles} />
+      </div>
+    </>
   );
 }

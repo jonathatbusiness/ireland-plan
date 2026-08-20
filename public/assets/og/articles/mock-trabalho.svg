@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Trabalho e financas</title>
+  <desc id="desc">Composicao abstrata de mesa de trabalho e graficos.</desc>
+  <rect width="1200" height="750" fill="#eee9df"/>
+  <rect x="120" y="155" width="960" height="440" rx="34" fill="#f5f1e8"/>
+  <rect x="220" y="465" width="760" height="44" rx="16" fill="#173f35"/>
+  <rect x="260" y="275" width="110" height="150" fill="#587466"/>
+  <rect x="430" y="225" width="110" height="200" fill="#d9783d"/>
+  <rect x="600" y="320" width="110" height="105" fill="#315e50"/>
+  <rect x="770" y="190" width="110" height="235" fill="#f0c3a7"/>
+</svg>

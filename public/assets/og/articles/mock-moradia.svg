@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Moradia na Irlanda</title>
+  <desc id="desc">Casas abstratas em uma paisagem editorial.</desc>
+  <rect width="1200" height="750" fill="#f5f1e8"/>
+  <rect y="500" width="1200" height="250" fill="#173f35"/>
+  <path d="M230 410 L400 280 L570 410 V600 H230 Z" fill="#eee9df"/>
+  <path d="M650 420 L800 300 L950 420 V600 H650 Z" fill="#e1ddd3"/>
+  <rect x="340" y="470" width="90" height="130" fill="#d9783d"/>
+  <rect x="760" y="475" width="85" height="125" fill="#315e50"/>
+  <circle cx="945" cy="205" r="88" fill="#f0c3a7"/>
+</svg>

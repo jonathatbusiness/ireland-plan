@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Plano Irlanda</title>
+  <desc id="desc">Imagem social padrao do Plano Irlanda.</desc>
+  <rect width="1200" height="630" fill="#f5f1e8"/>
+  <rect x="0" y="0" width="410" height="630" fill="#173f35"/>
+  <rect x="790" y="0" width="410" height="630" fill="#d9783d"/>
+  <circle cx="600" cy="315" r="150" fill="#ffffff"/>
+  <text x="600" y="300" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#173f35">Plano</text>
+  <text x="600" y="385" text-anchor="middle" font-family="Georgia, serif" font-size="76" fill="#173f35">Irlanda</text>
+</svg>

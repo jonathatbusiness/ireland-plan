@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Cidades da Irlanda</title>
+  <desc id="desc">Mapa abstrato e marcadores de cidades.</desc>
+  <rect width="1200" height="750" fill="#eee9df"/>
+  <path d="M585 120 C735 155 865 255 840 405 C815 570 665 655 505 605 C360 560 285 430 330 300 C370 185 460 95 585 120 Z" fill="#173f35"/>
+  <circle cx="585" cy="250" r="36" fill="#d9783d"/>
+  <circle cx="690" cy="390" r="30" fill="#f0c3a7"/>
+  <circle cx="500" cy="475" r="28" fill="#f5f1e8"/>
+  <path d="M160 620 H1040" stroke="#587466" stroke-width="28" stroke-linecap="round"/>
+</svg>

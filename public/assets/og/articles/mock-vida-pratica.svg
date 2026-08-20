@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Vida pratica na Irlanda</title>
+  <desc id="desc">Elementos abstratos de transporte e rotina.</desc>
+  <rect width="1200" height="750" fill="#f5f1e8"/>
+  <rect x="185" y="300" width="830" height="210" rx="42" fill="#173f35"/>
+  <rect x="260" y="230" width="520" height="105" rx="30" fill="#315e50"/>
+  <circle cx="365" cy="535" r="62" fill="#d9783d"/>
+  <circle cx="835" cy="535" r="62" fill="#d9783d"/>
+  <rect x="835" y="245" width="140" height="70" rx="18" fill="#f0c3a7"/>
+  <path d="M270 392 H930" stroke="#eee9df" stroke-width="18" stroke-linecap="round"/>
+</svg>
