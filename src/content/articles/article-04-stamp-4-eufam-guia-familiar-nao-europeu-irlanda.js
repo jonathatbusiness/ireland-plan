@@ -3,6 +3,7 @@ import {
   ArticleFaq,
   ArticleFaqItem,
   ArticleLink,
+  ArticleHighlightItem,
   ArticleSteps,
   ArticleTable,
 } from "@/components/article";
@@ -89,10 +90,25 @@ const article = {
       <p>{"Além disso, para a aplicação como qualifying family member, tanto o familiar quanto o cidadão europeu devem estar vivendo na Irlanda."}</p>
       
       <h2>{"Qual formulário?"}</h2>
+
+      <ArticleCallout type="important" title="Atenção a orientações antigas">
+        <p>{"Você ainda pode encontrar dicas online dizendo que a solicitação do Stamp 4 EUFAM/EU Treaty Rights é feita por correspondência, com envio de formulário e documentos pelo correio. Esse era um caminho comum em orientações antigas, mas o processo foi atualizado: hoje, a orientação principal para EUTR1 e EUTR1A é fazer a aplicação pelo ISD Customer Portal, com envio online das informações e documentos."}</p>
+        <p>{"O formulário em papel ainda pode aparecer como alternativa em alguns casos, mas tende a ser menos prático e não oferece o mesmo acompanhamento pelo portal. Antes de iniciar, confirme sempre a página oficial do ISD."}</p>
+      </ArticleCallout>
+
+      <ArticleHighlightItem icon="file">
+        <p>
+        {"Para qualifying family member, a orientação atual é utilizar o Form EUTR1 pelo "}
+        <a className="font-semibold text-[color:var(--orange)]" href="https://www.irishimmigration.ie/coming-to-join-family-in-ireland/joining-an-eea-or-swiss-national/eu-treaty-rights/" target="_blank" rel="noreferrer">
+          ISD Customer Portal
+        </a>
+        {"."}
+        </p>
+      </ArticleHighlightItem>
       
-      <p>{"Para qualifying family member, a orientação atual é utilizar o Form EUTR1 pelo ISD Customer Portal."}</p>
-      
-      <p>{"Para permitted family member, a referência é o Form EUTR1A."}</p>
+      <ArticleHighlightItem icon="file">
+        <p>{"Para permitted family member, a referência é o Form EUTR1A."}</p>
+      </ArticleHighlightItem>
       
       <p>{"Sempre confirme no portal oficial antes de iniciar, porque processos e interfaces podem mudar."}</p>
       

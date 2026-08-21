@@ -7,7 +7,7 @@ export default function ArticleCard({
   featured = false,
   compact = false,
   showCategory = true,
-  showMeta = true,
+  showMeta = false,
 }) {
   const category = getCategoryById(article.category);
 

@@ -9,5 +9,6 @@ export { default as ArticleImage } from "./ArticleImage";
 export { default as ArticleCallout } from "./ArticleCallout";
 export { default as ArticleSteps } from "./ArticleSteps";
 export { default as ArticleChecklist } from "./ArticleChecklist";
+export { default as ArticleHighlightItem } from "./ArticleHighlightItem";
 export { default as ArticleFaq } from "./ArticleFaq";
 export { default as ArticleFaqItem } from "./ArticleFaqItem";
