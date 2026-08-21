@@ -19,7 +19,7 @@ const sections = [
     ],
   },
   {
-    title: "Para quem e o Plano Irlanda",
+    title: "Para quem é o Plano Irlanda",
     paragraphs: [
       "O foco principal são famílias em que um dos integrantes possui cidadania de um país da União Europeia e outros familiares não são cidadãos europeus.",
       "Isso cria uma realidade diferente daquela vivida por turistas, intercambistas ou pessoas que dependem de um visto de trabalho tradicional. Ao mesmo tempo, possuir cidadania europeia não elimina desafios como encontrar moradia, conseguir emprego, organizar documentos, escolher uma cidade ou adaptar a rotina da família.",

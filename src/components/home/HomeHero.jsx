@@ -42,7 +42,11 @@ export default function HomeHero() {
                 {index < steps.length - 1 ? (
                   <span className="absolute left-[11px] top-7 h-[calc(100%+1.5rem)] w-px bg-white/25" aria-hidden="true" />
                 ) : null}
-                <span className="relative z-10 mt-1 h-6 w-6 rounded-full border-4 border-[color:var(--green-900)] bg-[color:var(--orange)]" aria-hidden="true" />
+                <span
+                  className="journey-dot"
+                  style={{ "--journey-dot-delay": `${index * 2}s` }}
+                  aria-hidden="true"
+                />
                 <span>
                   <strong className="block text-lg">{title}</strong>
                   <span className="mt-1 block text-base leading-7 text-white/75">{text}</span>
