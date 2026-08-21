@@ -24,7 +24,7 @@ export default function ArticleImage({
         />
       </div>
       {caption || credit ? (
-        <figcaption className="mt-2 text-sm leading-6 text-[color:var(--muted)]">
+        <figcaption className="mt-2 text-base leading-7 text-[color:var(--muted)]">
           {caption}
           {caption && credit ? " " : null}
           {credit ? <span className="font-semibold">Crédito: {credit}</span> : null}

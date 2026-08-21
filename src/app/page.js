@@ -1,6 +1,7 @@
 import Link from "next/link";
 import HomeHero from "@/components/home/HomeHero";
 import ArticleSection from "@/components/home/ArticleSection";
+import CategoryIcon from "@/components/home/CategoryIcon";
 import Sidebar from "@/components/home/Sidebar";
 import ArticleCard from "@/components/article/ArticleCard";
 import Reveal from "@/components/ui/Reveal";
@@ -52,9 +53,13 @@ export default function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <HomeHero />
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[minmax(0,3fr)_minmax(260px,1fr)] lg:px-8">
-        <div>
-          <Reveal as="section" variant="up">
+      <div className="home-layout mx-auto grid max-w-7xl gap-12 px-5 py-14 lg:grid-cols-[120px_minmax(0,3fr)_minmax(260px,1fr)] lg:px-8">
+        <div aria-hidden="true" />
+        <div className="home-main">
+          <Reveal as="section" className="start-section timeline-node" variant="up">
+            <span className="timeline-marker">
+              <CategoryIcon categoryId="start" size={24} />
+            </span>
             <p className="eyebrow">Comece por aqui</p>
             <h2 className="section-title mt-2">Comece por aqui</h2>
             <p className="mt-3 max-w-2xl text-[color:var(--text)]">

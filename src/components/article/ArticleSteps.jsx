@@ -13,7 +13,7 @@ export default function ArticleSteps({ items = [] }) {
             key={item.title || index}
             className="grid grid-cols-[2rem_1fr] items-center gap-3"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--green-900)] text-sm font-black text-white">
+            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[color:var(--green-900)] text-base font-black text-white">
               {index + 1}
             </span>
             <strong
@@ -39,7 +39,7 @@ export default function ArticleSteps({ items = [] }) {
               aria-hidden="true"
             />
           ) : null}
-          <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[color:var(--green-900)] text-sm font-black text-white">
+          <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[color:var(--green-900)] text-base font-black text-white">
             {index + 1}
           </span>
           <span className="rounded-md border border-[color:var(--stone)] bg-white/45 p-4">

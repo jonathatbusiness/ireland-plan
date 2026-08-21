@@ -20,7 +20,7 @@ export default function ArticleHeader({ article }) {
         />
       </div>
       <div className="mt-8">
-        <nav className="text-sm font-semibold text-[color:var(--muted)]" aria-label="Breadcrumb">
+        <nav className="text-base font-semibold text-[color:var(--muted)]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[color:var(--orange)]">Início</Link>
           <span> / </span>
           <Link href={`/categoria/${category?.slug}`} className="hover:text-[color:var(--orange)]">{category?.title}</Link>
@@ -28,7 +28,7 @@ export default function ArticleHeader({ article }) {
         <h1 className="mt-4 max-w-4xl font-serif text-4xl font-bold leading-tight text-[color:var(--green-900)] md:text-6xl">
           {article.title}
         </h1>
-        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-[color:var(--muted)]">
+        <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-base font-medium text-[color:var(--muted)]">
           <span>{formatDate(article.date)}</span>
           <span>{author.name}</span>
           {article.showLastReviewed ? <LastReviewed date={article.updatedAt} /> : null}
@@ -36,7 +36,7 @@ export default function ArticleHeader({ article }) {
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           {article.tags.map((tag) => (
-            <span key={tag} className="rounded-full bg-[color:var(--cream-2)] px-3 py-1 text-xs font-bold text-[color:var(--green-900)]">
+            <span key={tag} className="rounded-full bg-[color:var(--cream-2)] px-3 py-1 text-base font-bold text-[color:var(--green-900)]">
               {tag}
             </span>
           ))}

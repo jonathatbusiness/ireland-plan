@@ -37,7 +37,7 @@ export default function ArticleCallout({ type = "info", title, children }) {
       <div className="flex gap-3">
         <Icon className="mt-1 shrink-0 text-[color:var(--orange)]" size={20} aria-hidden="true" />
         <div>
-          <p className="text-xs font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
+          <p className="text-base font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
             {config.label}
           </p>
           {title ? (

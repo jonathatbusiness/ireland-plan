@@ -6,9 +6,9 @@ export default function ArticleTable({ caption, columns = [], rows = [] }) {
   return (
     <figure className="article-component">
       <div className="overflow-x-auto rounded-md border border-[color:var(--stone)]">
-        <table className="min-w-[680px] w-full border-collapse bg-white/45 text-left text-sm">
+        <table className="min-w-[680px] w-full border-collapse bg-white/45 text-left text-base">
           {caption ? (
-            <caption className="caption-bottom px-4 py-3 text-left text-sm text-[color:var(--muted)]">
+            <caption className="caption-bottom px-4 py-3 text-left text-base text-[color:var(--muted)]">
               {caption}
             </caption>
           ) : null}

@@ -16,7 +16,7 @@ export default function ArticleSources({ sources = [] }) {
             ) : (
               <span className="font-semibold text-[color:var(--green-900)]">{source.title}</span>
             )}
-            {source.description ? <p className="text-sm text-[color:var(--muted)]">{source.description}</p> : null}
+            {source.description ? <p className="text-base text-[color:var(--muted)]">{source.description}</p> : null}
           </li>
         ))}
       </ul>

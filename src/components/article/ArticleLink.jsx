@@ -32,7 +32,7 @@ export default function ArticleLink({
     <>
       <Icon className="mt-1 shrink-0 text-[color:var(--orange)]" size={18} aria-hidden="true" />
       <span>
-        <span className="block text-xs font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
+        <span className="block text-base font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
           {title || config.label}
         </span>
         <span className="mt-1 block font-bold leading-6 text-[color:var(--green-900)]">

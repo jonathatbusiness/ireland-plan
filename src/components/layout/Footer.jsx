@@ -11,7 +11,7 @@ export default function Footer() {
             Pesquisa e organização de informações para famílias planejando uma nova vida na Irlanda.
           </p>
         </div>
-        <nav className="flex flex-wrap items-start gap-5 text-sm font-semibold text-white/85 md:justify-end">
+        <nav className="flex flex-wrap items-start gap-5 text-base font-semibold text-white/85 md:justify-end">
           <Link href="/sobre" className="hover:text-white">Sobre</Link>
           <Link href="/categoria/planejamento" className="hover:text-white">Categorias</Link>
           <a href="#fontes" className="hover:text-white">Fontes</a>

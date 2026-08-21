@@ -52,7 +52,7 @@ export default async function CategoryPage({ params }) {
 
   return (
     <div className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-      <nav className="text-sm font-semibold text-[color:var(--muted)]" aria-label="Breadcrumb">
+      <nav className="text-base font-semibold text-[color:var(--muted)]" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-[color:var(--orange)]">Início</Link>
         <span> / </span>
         <span>{category.title}</span>
@@ -61,12 +61,12 @@ export default async function CategoryPage({ params }) {
         <h1 className="font-serif text-5xl font-bold leading-tight text-[color:var(--green-900)]">
           {category.title}
         </h1>
-        <p className="mt-5 text-xl leading-8 text-[color:var(--text)]">{category.description}</p>
+        <p className="mt-5 text-xl leading-8 text-[color:var(--text)]">{category.intro || category.description}</p>
       </Reveal>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((article, index) => (
           <Reveal key={article.slug} delay={index * 80} variant="soft">
-            <ArticleCard article={article} />
+            <ArticleCard article={article} showCategory={false} />
           </Reveal>
         ))}
       </div>

@@ -34,7 +34,7 @@ export default function ArticleChecklist({ title, groups = [], items = [] }) {
           {groups.map((group) => (
             <div key={group.title}>
               {group.title ? (
-                <h3 className="text-sm font-black uppercase tracking-[0.08em] text-[color:var(--green-900)]">
+                <h3 className="text-base font-black uppercase tracking-[0.08em] text-[color:var(--green-900)]">
                   {group.title}
                 </h3>
               ) : null}
