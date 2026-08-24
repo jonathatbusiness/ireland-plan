@@ -1,4 +1,5 @@
 import { firstBatchArticles } from "@/content/articles/first-batch";
+import { secondBatchArticles } from "@/content/articles/second-batch";
 import planejamento01 from "@/content/articles/mock-planejamento-01";
 import planejamento02 from "@/content/articles/mock-planejamento-02";
 import planejamento03 from "@/content/articles/mock-planejamento-03";
@@ -21,7 +22,7 @@ const mockArticles = [
   vidaPratica01,
 ];
 
-const articles = [...firstBatchArticles, ...mockArticles].sort(
+const articles = [...firstBatchArticles, ...secondBatchArticles, ...mockArticles].sort(
   (a, b) => new Date(b.date) - new Date(a.date),
 );
 
