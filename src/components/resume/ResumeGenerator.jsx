@@ -1,0 +1,477 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { FiArrowLeft, FiArrowRight, FiPlus, FiTrash2 } from "react-icons/fi";
+import CopyButton from "./CopyButton";
+import ResumePreview from "./ResumePreview";
+import SectionHelp from "./SectionHelp";
+import WizardProgress from "./WizardProgress";
+import { buildCoverLetterHTML, buildCoverLetterSubject, buildCoverLetterText } from "@/lib/resume/coverLetterTemplate";
+import { coverLetterModels, defaultCoverLetterModel } from "@/lib/resume/coverLetterModels";
+import { makeId } from "@/lib/resume/resumeFormatting";
+import { buildExperiencePrompt, buildProfilePrompt } from "@/lib/resume/resumePromptBuilder";
+import { buildResumeHTML } from "@/lib/resume/resumeTemplate";
+import { TOTAL_STEPS, sectionHelp, workAuthorisationOptions } from "@/lib/resume/resumeRules";
+import { clearResumeDraft, loadResumeDraft, loadResumeStep, saveResumeDraft, saveResumeStep } from "@/lib/resume/resumeStorage";
+
+const emptyExperience = () => ({
+  id: makeId("exp"),
+  jobTitle: "",
+  company: "",
+  location: "",
+  startDate: "",
+  endDate: "",
+  current: false,
+  companyContext: "",
+  bullets: [""],
+});
+
+const emptyEducation = () => ({
+  id: makeId("edu"),
+  course: "",
+  institution: "",
+  location: "",
+  startDate: "",
+  endDate: "",
+  current: false,
+});
+
+const defaultData = {
+  applicationType: "entry",
+  targetRole: "",
+  targetCompany: "",
+  jobDescription: "",
+  personal: {
+    fullName: "",
+    address: "",
+    phone: "",
+    email: "",
+    linkedin: "",
+    portfolio: "",
+    workAuthorisation: "",
+  },
+  profile: "",
+  skills: ["Customer Service", "Teamwork", "Time Management"],
+  experiences: [emptyExperience()],
+  education: [emptyEducation()],
+  certifications: [""],
+  additional: [""],
+  coverLetterModel: "transferable",
+};
+
+const steps = [
+  "Vaga desejada",
+  "Dados pessoais",
+  "Resumo profissional",
+  "Principais habilidades",
+  "Experiência",
+  "Formação",
+  "Certificações",
+  "Informações adicionais",
+  "CV + Cover Letter",
+];
+
+function Field({ label, children, help, error }) {
+  return (
+    <label className="resume-field">
+      <span>{label}</span>
+      {children}
+      {help ? <small>{help}</small> : null}
+      {error ? <strong className="resume-error">{error}</strong> : null}
+    </label>
+  );
+}
+
+function PromptPanel({ prompt }) {
+  return (
+    <div className="resume-prompt-panel">
+      <p>Cole este prompt na sua IA de preferência. O Plano Irlanda não envia seus dados para nenhuma IA.</p>
+      <textarea readOnly value={prompt} rows={10} aria-label="Prompt para IA" />
+      <CopyButton text={prompt}>Copiar prompt</CopyButton>
+    </div>
+  );
+}
+
+export default function ResumeGenerator() {
+  const [step, setStep] = useState(() => Math.min(loadResumeStep(1), TOTAL_STEPS));
+  const [data, setData] = useState(() => {
+    const loaded = loadResumeDraft(defaultData);
+    return { ...loaded, coverLetterModel: loaded.coverLetterModel || defaultCoverLetterModel(loaded.applicationType) };
+  });
+  const [promptKey, setPromptKey] = useState("");
+  const [showOptionalLinks, setShowOptionalLinks] = useState(
+    () => data.applicationType === "professional" || Boolean(data.personal.linkedin || data.personal.portfolio),
+  );
+
+  useEffect(() => {
+    saveResumeDraft(data);
+  }, [data]);
+
+  useEffect(() => {
+    saveResumeStep(step);
+  }, [step]);
+
+  const helpText = sectionHelp[["application", "personal", "profile", "skills", "experience", "education", "certifications", "additional", "review"][step - 1]][data.applicationType];
+  const resumeHtml = useMemo(() => buildResumeHTML(data), [data]);
+  const coverLetterText = useMemo(() => buildCoverLetterText(data, data.coverLetterModel), [data]);
+  const coverLetterHtml = useMemo(() => buildCoverLetterHTML(data, data.coverLetterModel), [data]);
+  const coverLetterSubject = useMemo(() => buildCoverLetterSubject(data), [data]);
+
+  function patch(next) {
+    setData((current) => ({ ...current, ...next }));
+  }
+
+  function patchPersonal(next) {
+    setData((current) => ({ ...current, personal: { ...current.personal, ...next } }));
+  }
+
+  function updateArray(key, index, value) {
+    setData((current) => ({ ...current, [key]: current[key].map((item, i) => (i === index ? value : item)) }));
+  }
+
+  function removeArray(key, index) {
+    setData((current) => ({ ...current, [key]: current[key].filter((_, i) => i !== index) }));
+  }
+
+  function canAdvance() {
+    if (step === 1 && !data.targetRole.trim()) {
+      return false;
+    }
+
+    if (step === 2 && (!data.personal.fullName.trim() || (!data.personal.email.trim() && !data.personal.phone.trim()))) {
+      return false;
+    }
+
+    return true;
+  }
+
+  function next() {
+    if (canAdvance()) {
+      setStep((value) => Math.min(value + 1, TOTAL_STEPS));
+      setPromptKey("");
+    }
+  }
+
+  function reset() {
+    if (window.confirm("Limpar o currículo salvo neste navegador?")) {
+      clearResumeDraft();
+      setData(defaultData);
+      setStep(1);
+      setPromptKey("");
+      setShowOptionalLinks(false);
+    }
+  }
+
+  return (
+    <section className="resume-builder-shell" id="gerador">
+      <div className="resume-builder-grid">
+        <aside className="resume-sidebar">
+          <WizardProgress step={step} />
+          <ol className="resume-step-list">
+            {steps.map((item, index) => (
+              <li key={item} className={index + 1 === step ? "is-active" : ""}>
+                <button type="button" onClick={() => setStep(index + 1)}>
+                  {index + 1}. {item}
+                </button>
+              </li>
+            ))}
+          </ol>
+          <button type="button" className="resume-btn resume-btn-danger" onClick={reset}>
+            <FiTrash2 aria-hidden="true" />
+            Limpar currículo
+          </button>
+        </aside>
+
+        <div className="resume-card">
+          <header className="resume-step-header">
+            <h2>
+              {steps[step - 1]}
+              <SectionHelp title={steps[step - 1]}>{helpText}</SectionHelp>
+            </h2>
+          </header>
+
+          <div key={step} className="resume-step-content">
+          {step === 1 ? (
+            <div className="resume-stack">
+              <fieldset className="resume-choice-grid">
+                <legend>Qual tipo de vaga você está buscando?</legend>
+                {[
+                  ["entry", "Funções operacionais e de entrada", "Barista, Cleaner, Kitchen Porter, Retail Assistant e outras funções de atendimento, operação ou entrada."],
+                  ["professional", "Funções profissionais ou especializadas", "Vagas que valorizam formação, experiência técnica, certificações, portfolio ou histórico especializado."],
+                ].map(([value, label, description]) => (
+                  <label key={value} className="resume-choice">
+                    <input
+                      type="radio"
+                      name="applicationType"
+                      checked={data.applicationType === value}
+                      onChange={() => {
+                        patch({ applicationType: value, coverLetterModel: defaultCoverLetterModel(value) });
+                        if (value === "professional") {
+                          setShowOptionalLinks(true);
+                        }
+                      }}
+                    />
+                    <span>{label}</span>
+                    <small>{description}</small>
+                  </label>
+                ))}
+              </fieldset>
+              <p className="resume-inline-note">
+                Essa escolha muda os exemplos, avisos, prompts e campos recomendados. Em vagas profissionais, LinkedIn, portfolio e contexto da empresa ganham mais destaque.
+              </p>
+              <Field label="Cargo ou vaga desejada" error={!data.targetRole.trim() ? "Informe o cargo para continuar." : ""}>
+                <input value={data.targetRole} onChange={(event) => patch({ targetRole: event.target.value })} placeholder="Ex.: Barista, Cleaner, Instructional Designer" />
+              </Field>
+              <Field label="Empresa" help="Opcional. Usada automaticamente na Cover Letter e nos prompts quando preenchida.">
+                <input value={data.targetCompany} onChange={(event) => patch({ targetCompany: event.target.value })} placeholder="Ex.: Accenture, Costa Coffee, Aramark" />
+              </Field>
+              <Field label="Descrição da vaga" help="Não aparece no CV. Fica apenas no seu navegador e nos prompts que você copiar.">
+                <textarea value={data.jobDescription} onChange={(event) => patch({ jobDescription: event.target.value })} rows={6} />
+              </Field>
+            </div>
+          ) : null}
+
+          {step === 2 ? (
+            <div className="resume-stack">
+              <Field label="Nome completo" error={!data.personal.fullName.trim() ? "Informe seu nome completo." : ""}>
+                <input value={data.personal.fullName} onChange={(event) => patchPersonal({ fullName: event.target.value })} />
+              </Field>
+              <Field label="Endereço / localização" help="Não invente um endereço na Irlanda. Use apenas uma localização real. Se ainda estiver fora do país, informe sua localização real e previsão de mudança quando necessário.">
+                <input value={data.personal.address} onChange={(event) => patchPersonal({ address: event.target.value })} placeholder="Ex.: Dublin 8, Dublin" />
+              </Field>
+              <div className="resume-two-cols">
+                <Field label="Telefone" error={!data.personal.email.trim() && !data.personal.phone.trim() ? "Informe e-mail ou telefone." : ""}>
+                  <input value={data.personal.phone} onChange={(event) => patchPersonal({ phone: event.target.value })} />
+                </Field>
+                <Field label="E-mail" error={!data.personal.email.trim() && !data.personal.phone.trim() ? "Informe e-mail ou telefone." : ""}>
+                  <input type="email" value={data.personal.email} onChange={(event) => patchPersonal({ email: event.target.value })} />
+                </Field>
+              </div>
+              {showOptionalLinks ? (
+                <div className="resume-two-cols">
+                  <Field label="LinkedIn" help={data.applicationType === "professional" ? "Recomendado se estiver atualizado." : "Opcional para vagas de entrada."}>
+                    <input value={data.personal.linkedin} onChange={(event) => patchPersonal({ linkedin: event.target.value })} />
+                  </Field>
+                  <Field label="Portfolio / website" help={data.applicationType === "professional" ? "Use quando fortalecer a candidatura." : "Opcional."}>
+                    <input value={data.personal.portfolio} onChange={(event) => patchPersonal({ portfolio: event.target.value })} />
+                  </Field>
+                </div>
+              ) : (
+                <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setShowOptionalLinks(true)}>
+                  Adicionar LinkedIn / portfolio
+                </button>
+              )}
+              <Field label="Direito de trabalhar na Irlanda">
+                <select value={data.personal.workAuthorisation} onChange={(event) => patchPersonal({ workAuthorisation: event.target.value })}>
+                  {workAuthorisationOptions.map((item) => (
+                    <option key={item.value} value={item.value}>{item.label}</option>
+                  ))}
+                </select>
+              </Field>
+            </div>
+          ) : null}
+
+          {step === 3 ? (
+            <div className="resume-stack">
+              <Field label="Resumo profissional" help="Pode escrever em português ou inglês. O gerador não traduz automaticamente; use o prompt para pedir uma versão em inglês.">
+                <textarea value={data.profile} onChange={(event) => patch({ profile: event.target.value })} rows={7} />
+              </Field>
+              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setPromptKey(promptKey === "profile" ? "" : "profile")}>
+                Criar prompt para IA
+              </button>
+              {promptKey === "profile" ? <PromptPanel prompt={buildProfilePrompt(data)} /> : null}
+            </div>
+          ) : null}
+
+          {step === 4 ? (
+            <ListEditor
+              label="Habilidade"
+              items={data.skills}
+              onChange={(items) => patch({ skills: items })}
+              placeholder={data.applicationType === "professional" ? "Ex.: Figma" : "Ex.: Customer Service"}
+            />
+          ) : null}
+
+          {step === 5 ? (
+            <div className="resume-stack">
+              {data.experiences.map((item, index) => (
+                <ExperienceEditor
+                  key={item.id}
+                  item={item}
+                  applicationType={data.applicationType}
+                  onChange={(nextItem) => updateArray("experiences", index, nextItem)}
+                  onRemove={() => removeArray("experiences", index)}
+                  promptOpen={promptKey === item.id}
+                  onPrompt={() => setPromptKey(promptKey === item.id ? "" : item.id)}
+                  prompt={buildExperiencePrompt(data, item)}
+                />
+              ))}
+              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => patch({ experiences: [...data.experiences, emptyExperience()] })}>
+                <FiPlus aria-hidden="true" />
+                Adicionar experiência
+              </button>
+            </div>
+          ) : null}
+
+          {step === 6 ? (
+            <div className="resume-stack">
+              {data.education.map((item, index) => (
+                <EducationEditor key={item.id} item={item} onChange={(nextItem) => updateArray("education", index, nextItem)} onRemove={() => removeArray("education", index)} />
+              ))}
+              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => patch({ education: [...data.education, emptyEducation()] })}>
+                <FiPlus aria-hidden="true" />
+                Adicionar formação
+              </button>
+            </div>
+          ) : null}
+
+          {step === 7 ? <ListEditor label="Certificação ou treinamento" items={data.certifications} onChange={(items) => patch({ certifications: items })} placeholder="Ex.: Manual Handling" /> : null}
+          {step === 8 ? <ListEditor label="Informação adicional" items={data.additional} onChange={(items) => patch({ additional: items })} placeholder="Ex.: Full-time availability" /> : null}
+
+          {step === 9 ? (
+            <div className="resume-stack">
+              {data.experiences.length > 4 || data.certifications.length > 6 ? (
+                <p className="resume-warning">Seu CV pode ficar longo para uma candidatura comum na Irlanda. Revise informações antigas ou pouco relacionadas antes de salvar.</p>
+              ) : null}
+              <ResumePreview title="CV" html={resumeHtml} buttonLabel="Salvar CV em PDF" />
+              <ResumePreview title="Cover Letter" html={coverLetterHtml} buttonLabel="Salvar Cover Letter em PDF">
+                <div className="resume-cover-actions">
+                  <fieldset className="resume-choice-grid">
+                    <legend>Modelo da Cover Letter</legend>
+                    {coverLetterModels.map((model) => (
+                      <label key={model.id} className="resume-choice">
+                        <input type="radio" name="coverLetterModel" checked={data.coverLetterModel === model.id} onChange={() => patch({ coverLetterModel: model.id })} />
+                        <span>{model.label}</span>
+                        <small>{model.description}</small>
+                      </label>
+                    ))}
+                  </fieldset>
+                  <div className="resume-cover-subject">
+                    <strong>Assunto sugerido</strong>
+                    <span>{coverLetterSubject}</span>
+                  </div>
+                  <CopyButton text={coverLetterSubject}>Copiar assunto</CopyButton>
+                  <CopyButton text={coverLetterText}>Copiar texto</CopyButton>
+                </div>
+              </ResumePreview>
+            </div>
+          ) : null}
+          </div>
+
+          <footer className="resume-nav">
+            <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setStep((value) => Math.max(value - 1, 1))} disabled={step === 1}>
+              <FiArrowLeft aria-hidden="true" />
+              Voltar
+            </button>
+            {step < TOTAL_STEPS ? (
+              <button type="button" className="resume-btn resume-btn-primary" onClick={next} disabled={!canAdvance()}>
+                Avançar
+                <FiArrowRight aria-hidden="true" />
+              </button>
+            ) : null}
+          </footer>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ListEditor({ label, items, onChange, placeholder }) {
+  return (
+    <div className="resume-stack">
+      {items.map((item, index) => (
+        <div className="resume-row" key={index}>
+          <Field label={`${label} ${index + 1}`}>
+            <input value={item} onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))} placeholder={placeholder} />
+          </Field>
+          <button type="button" className="resume-icon-btn" onClick={() => onChange(items.filter((_, i) => i !== index))} aria-label={`Remover ${label}`}>
+            <FiTrash2 aria-hidden="true" />
+          </button>
+        </div>
+      ))}
+      <button type="button" className="resume-btn resume-btn-secondary" onClick={() => onChange([...items, ""])}>
+        <FiPlus aria-hidden="true" />
+        Adicionar
+      </button>
+    </div>
+  );
+}
+
+function ExperienceEditor({ item, applicationType, onChange, onRemove, promptOpen, onPrompt, prompt }) {
+  const patch = (next) => onChange({ ...item, ...next });
+
+  return (
+    <article className="resume-nested-card">
+      <div className="resume-two-cols">
+        <Field label="Cargo">
+          <input value={item.jobTitle} onChange={(event) => patch({ jobTitle: event.target.value })} />
+        </Field>
+        <Field label="Empresa">
+          <input value={item.company} onChange={(event) => patch({ company: event.target.value })} />
+        </Field>
+      </div>
+      <Field label="Cidade / país">
+        <input value={item.location} onChange={(event) => patch({ location: event.target.value })} />
+      </Field>
+      <div className="resume-three-cols">
+        <Field label="Data inicial">
+          <input type="month" value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} />
+        </Field>
+        <Field label="Data final">
+          <input type="month" value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} disabled={item.current} />
+        </Field>
+        <label className="resume-check">
+          <input type="checkbox" checked={item.current} onChange={(event) => patch({ current: event.target.checked, endDate: event.target.checked ? "" : item.endDate })} />
+          Emprego atual
+        </label>
+      </div>
+      {applicationType === "professional" ? (
+        <Field label="Breve contexto da empresa">
+          <input value={item.companyContext} onChange={(event) => patch({ companyContext: event.target.value })} placeholder="Ex.: Global IT services and consulting company." />
+        </Field>
+      ) : null}
+      <ListEditor label="Responsabilidade ou conquista" items={item.bullets || [""]} onChange={(bullets) => patch({ bullets })} placeholder="Escreva em inglês ou use o prompt" />
+      <div className="flex flex-wrap gap-3">
+        <button type="button" className="resume-btn resume-btn-secondary" onClick={onPrompt}>Criar prompt para IA</button>
+        <button type="button" className="resume-btn resume-btn-danger" onClick={onRemove}><FiTrash2 aria-hidden="true" /> Remover experiência</button>
+      </div>
+      {promptOpen ? <PromptPanel prompt={prompt} /> : null}
+    </article>
+  );
+}
+
+function EducationEditor({ item, onChange, onRemove }) {
+  const patch = (next) => onChange({ ...item, ...next });
+
+  return (
+    <article className="resume-nested-card">
+      <div className="resume-two-cols">
+        <Field label="Curso / qualificação">
+          <input value={item.course} onChange={(event) => patch({ course: event.target.value })} />
+        </Field>
+        <Field label="Instituição">
+          <input value={item.institution} onChange={(event) => patch({ institution: event.target.value })} />
+        </Field>
+      </div>
+      <Field label="Localização">
+        <input value={item.location} onChange={(event) => patch({ location: event.target.value })} />
+      </Field>
+      <div className="resume-three-cols">
+        <Field label="Data inicial">
+          <input type="month" value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} />
+        </Field>
+        <Field label="Data final">
+          <input type="month" value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} disabled={item.current} />
+        </Field>
+        <label className="resume-check">
+          <input type="checkbox" checked={item.current} onChange={(event) => patch({ current: event.target.checked, endDate: event.target.checked ? "" : item.endDate })} />
+          Em andamento
+        </label>
+      </div>
+      <button type="button" className="resume-btn resume-btn-danger" onClick={onRemove}>
+        <FiTrash2 aria-hidden="true" />
+        Remover formação
+      </button>
+    </article>
+  );
+}

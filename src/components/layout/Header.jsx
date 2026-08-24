@@ -66,8 +66,8 @@ export default function Header() {
         </nav>
 
         <div className="hidden lg:block">
-          <Link className="btn-primary" href="/categoria/planejamento">
-            Comece aqui
+          <Link className="btn-primary" href="/criar-curriculo">
+            Criar currículo
           </Link>
         </div>
 
@@ -101,6 +101,14 @@ export default function Header() {
                 {item.title}
               </Link>
             ))}
+            <Link
+              href="/criar-curriculo"
+              className="mobile-menu-link rounded-md bg-[color:var(--orange)] px-4 py-3 text-white"
+              style={{ "--menu-item-delay": `${navItems.length * 45}ms` }}
+              onClick={closeMenu}
+            >
+              Criar currículo
+            </Link>
           </div>
         </nav>
       ) : null}

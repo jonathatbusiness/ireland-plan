@@ -8,7 +8,7 @@ export default function sitemap() {
   }
 
   const base = siteConfig.url;
-  const staticRoutes = ["", "/sobre"].map((route) => ({
+  const staticRoutes = ["", "/sobre", "/criar-curriculo"].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
   }));

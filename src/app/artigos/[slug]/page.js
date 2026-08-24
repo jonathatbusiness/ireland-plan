@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import ArticleCard from "@/components/article/ArticleCard";
 import ArticleDisclaimer from "@/components/article/ArticleDisclaimer";
 import ArticleHeader from "@/components/article/ArticleHeader";
+import ResumeArticleCta, { shouldShowResumeCta } from "@/components/article/ResumeArticleCta";
 import ArticleSources from "@/components/article/ArticleSources";
 import { absoluteUrl, siteConfig } from "@/config/site";
 import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/articles";
@@ -79,6 +80,11 @@ export default async function ArticlePage({ params }) {
       <div className="article-body mt-10 max-w-3xl">
         {article.content}
       </div>
+      {shouldShowResumeCta(article) ? (
+        <div className="mt-10 max-w-3xl">
+          <ResumeArticleCta />
+        </div>
+      ) : null}
       <div className="mt-10 max-w-3xl">
         <ArticleDisclaimer />
         <ArticleSources sources={article.sources} />
