@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink, ArticleSteps } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink, ArticleSteps } from "@/components/article";
 
 const article = {
   slug: "emergency-tax-irlanda-como-sair",
@@ -40,11 +40,14 @@ const article = {
 
       <p>{"O Revenue informa que, quando um cumulative RPN fica disponível, valores de Income Tax/USC pagos em excesso podem ser reembolsados pelo payroll quando apropriado."}</p>
       <p>{"Emergency Tax e Week 1 basis não são a mesma coisa."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
-      <ArticleLink href="/artigos/pps-number-quando-pedir-para-que-serve" type="internal">PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber</ArticleLink>
-      <ArticleLink href="/artigos/primeiro-salario-irlanda-income-tax-usc-prsi-payslip" type="internal">Primeiro salário na Irlanda: Income Tax, USC, PRSI e payslip</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+          { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
+          { href: "/artigos/primeiro-salario-irlanda-income-tax-usc-prsi-payslip", label: "Primeiro salário na Irlanda: Income Tax, USC, PRSI e payslip" },
+        ]}
+      />
     </>
   ),
 };

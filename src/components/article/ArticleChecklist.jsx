@@ -1,14 +1,55 @@
+"use client";
+
+import { useState } from "react";
 import { FiCheck } from "react-icons/fi";
 
 function ChecklistItems({ items = [] }) {
+  const [checkedItems, setCheckedItems] = useState(() => new Set());
+
+  function toggle(item) {
+    setCheckedItems((current) => {
+      const next = new Set(current);
+
+      if (next.has(item)) {
+        next.delete(item);
+      } else {
+        next.add(item);
+      }
+
+      return next;
+    });
+  }
+
   return (
-    <ul className="mt-3 grid gap-3">
-      {items.map((item) => (
+    <ul className="mt-3 grid gap-3.5">
+      {items.map((item) => {
+        const checked = checkedItems.has(item);
+
+        return (
         <li key={item} className="flex gap-3 text-base leading-7 text-[color:var(--text)]">
-          <FiCheck className="mt-1 shrink-0 text-[color:var(--orange)]" size={18} aria-hidden="true" />
+          <button
+            type="button"
+            aria-pressed={checked}
+            onClick={() => toggle(item)}
+            className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border transition-all duration-200 ease-out ${
+              checked
+                ? "border-[color:var(--orange)] bg-[color:var(--orange)] shadow-[0_4px_10px_rgba(217,120,61,0.22)]"
+                : "border-[color:var(--green-500)] bg-white hover:border-[color:var(--orange)] hover:bg-[#fff7f1]"
+            }`}
+          >
+            <FiCheck
+              className={`text-white transition-all duration-200 ease-out ${
+                checked ? "scale-100 opacity-100" : "scale-50 opacity-0"
+              }`}
+              size={14}
+              aria-hidden="true"
+            />
+            <span className="sr-only">{checked ? "Desmarcar item" : "Marcar item"}</span>
+          </button>
           <span>{item}</span>
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

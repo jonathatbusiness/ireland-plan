@@ -9,6 +9,10 @@ const relatedSlugs = new Set([
 ]);
 
 export function shouldShowResumeCta(article) {
+  if (article.hideAutoResumeCta) {
+    return false;
+  }
+
   return relatedSlugs.has(article.slug) || article.category === "trabalho";
 }
 
@@ -17,10 +21,10 @@ export default function ResumeArticleCta() {
     <aside className="resume-article-cta">
       <div>
         <strong>Vai se candidatar a uma vaga na Irlanda?</strong>
-        <p>Monte um CV em inglês e uma Cover Letter adaptados ao tipo de vaga.</p>
+        <p>Grátis: monte um CV em inglês e uma Cover Letter adaptados ao tipo de vaga.</p>
       </div>
       <Link href="/criar-curriculo" className="btn-primary">
-        Criar currículo
+        Criar currículo grátis
       </Link>
     </aside>
   );

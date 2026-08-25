@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "o-que-landlords-pedem-alugar-irlanda",
@@ -48,12 +48,15 @@ const article = {
 
       <h2>{"Antes de pagar"}</h2>
       <p>{"Valide landlord/agente, leia termos, mantenha registro escrito, peça recibo e fotografe o estado inicial do imóvel."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/acomodacao-temporaria-irlanda-enquanto-procura-aluguel" type="internal">Acomodação temporária na Irlanda: onde ficar enquanto procura aluguel</ArticleLink>
-      <ArticleLink href="/artigos/comprovante-endereco-irlanda-o-que-guardar" type="internal">Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia</ArticleLink>
-      <ArticleLink href="/artigos/mudar-irlanda-com-pet-documentos-aluguel" type="internal">Mudar para a Irlanda com pet: documentos, viagem, aluguel e problemas depois</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/acomodacao-temporaria-irlanda-enquanto-procura-aluguel", label: "Acomodação temporária na Irlanda: onde ficar enquanto procura aluguel" },
+          { href: "/artigos/comprovante-endereco-irlanda-o-que-guardar", label: "Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia" },
+          { href: "/artigos/mudar-irlanda-com-pet-documentos-aluguel", label: "Mudar para a Irlanda com pet: documentos, viagem, aluguel e problemas depois" },
+        ]}
+      />
     </>
   ),
 };

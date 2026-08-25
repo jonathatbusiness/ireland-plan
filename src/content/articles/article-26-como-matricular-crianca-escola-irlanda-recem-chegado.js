@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "como-matricular-crianca-escola-irlanda-recem-chegado",
@@ -46,12 +46,15 @@ const article = {
       />
 
       <p>{"Se não houver vaga, amplie a busca. Não assine uma casa dependendo de uma única escola."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/mudar-irlanda-com-filhos-planejamento" type="internal">Mudar para a Irlanda com filhos: o que muda no planejamento</ArticleLink>
-      <ArticleLink href="/artigos/escola-childcare-irlanda-rotina-trabalho" type="internal">Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho</ArticleLink>
-      <ArticleLink href="/artigos/national-childcare-scheme-como-funciona" type="internal">National Childcare Scheme: como funciona o subsídio para childcare</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/mudar-irlanda-com-filhos-planejamento", label: "Mudar para a Irlanda com filhos: o que muda no planejamento" },
+          { href: "/artigos/escola-childcare-irlanda-rotina-trabalho", label: "Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho" },
+          { href: "/artigos/national-childcare-scheme-como-funciona", label: "National Childcare Scheme: como funciona o subsídio para childcare" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+        ]}
+      />
     </>
   ),
 };

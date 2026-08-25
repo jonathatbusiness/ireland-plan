@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -230,11 +230,14 @@ const article = {
       <h2>{"Nota metodológica"}</h2>
       
       <p>{"Este ranking é uma análise editorial, não uma classificação oficial. Ele combina fontes públicas, mercado de trabalho, transporte, moradia e adequação familiar. Valores de aluguel mudam rapidamente e devem ser verificados no momento da decisão."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/mudar-irlanda-com-filhos-planejamento" type="internal">Mudar para a Irlanda com filhos: o que muda no planejamento</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/mudar-irlanda-com-filhos-planejamento", label: "Mudar para a Irlanda com filhos: o que muda no planejamento" },
+        ]}
+      />
     </>
   ),
 };

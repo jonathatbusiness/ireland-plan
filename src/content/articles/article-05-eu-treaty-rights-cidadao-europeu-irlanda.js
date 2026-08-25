@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -141,10 +141,13 @@ const article = {
       <p>{"Cidadania europeia é o direito-base. Treaty Rights descrevem como esse direito de residência está sendo exercido na Irlanda."}</p>
       
       <p>{"Para uma pessoa sozinha, essa distinção pode parecer burocrática. Para uma família com integrante não europeu, ela é estrutural."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+        ]}
+      />
     </>
   ),
 };

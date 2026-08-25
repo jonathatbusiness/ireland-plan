@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink, ArticleTable } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink, ArticleTable } from "@/components/article";
 
 const article = {
   slug: "acomodacao-temporaria-irlanda-enquanto-procura-aluguel",
@@ -46,12 +46,15 @@ const article = {
       <p>{"A localização temporária não precisa ser a definitiva. Use o período para testar commute, bairros, supermercado e transporte."}</p>
       <p>{"Para família com criança, cozinha, lavanderia, privacidade e previsibilidade valem dinheiro."}</p>
       <p>{"Defina rotina de busca e um limite financeiro para extensão."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/o-que-landlords-pedem-alugar-irlanda" type="internal">O que landlords e imobiliárias pedem para alugar na Irlanda?</ArticleLink>
-      <ArticleLink href="/artigos/comprovante-endereco-irlanda-o-que-guardar" type="internal">Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia</ArticleLink>
-      <ArticleLink href="/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro" type="internal">Primeiros dias na Irlanda: o que resolver primeiro</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/o-que-landlords-pedem-alugar-irlanda", label: "O que landlords e imobiliárias pedem para alugar na Irlanda?" },
+          { href: "/artigos/comprovante-endereco-irlanda-o-que-guardar", label: "Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia" },
+          { href: "/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro", label: "Primeiros dias na Irlanda: o que resolver primeiro" },
+        ]}
+      />
     </>
   ),
 };

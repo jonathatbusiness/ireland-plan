@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -169,12 +169,15 @@ const article = {
       </ul>
       
       <p>{"Eles podem ser úteis muito além da relação com o landlord."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
-      <ArticleLink href="/artigos/mudar-irlanda-com-filhos-planejamento" type="internal">Mudar para a Irlanda com filhos: o que muda no planejamento</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
-      <ArticleLink href="/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro" type="internal">Primeiros dias na Irlanda: o que resolver primeiro</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+          { href: "/artigos/mudar-irlanda-com-filhos-planejamento", label: "Mudar para a Irlanda com filhos: o que muda no planejamento" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+          { href: "/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro", label: "Primeiros dias na Irlanda: o que resolver primeiro" },
+        ]}
+      />
     </>
   ),
 };

@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -120,11 +120,14 @@ const article = {
       <p>{"Cada dia extra em acomodação temporária custa. Cada documento ausente pode atrasar uma etapa. Cada bairro escolhido sem olhar transporte pode gerar despesa permanente."}</p>
       
       <p>{"Por isso, os primeiros dias devem ser tratados como implantação, não turismo."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/eu-treaty-rights-cidadao-europeu-irlanda" type="internal">EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro" type="internal">Primeiros dias na Irlanda: o que resolver primeiro</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/eu-treaty-rights-cidadao-europeu-irlanda", label: "EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda" },
+          { href: "/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro", label: "Primeiros dias na Irlanda: o que resolver primeiro" },
+        ]}
+      />
     </>
   ),
 };

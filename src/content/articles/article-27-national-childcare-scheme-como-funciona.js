@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "national-childcare-scheme-como-funciona",
@@ -43,11 +43,14 @@ const article = {
       />
 
       <p>{"Childcare deve entrar na escolha do bairro e na comparação de empregos. Trabalho híbrido pode reduzir horas pagas de cuidado."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/mudar-irlanda-com-filhos-planejamento" type="internal">Mudar para a Irlanda com filhos: o que muda no planejamento</ArticleLink>
-      <ArticleLink href="/artigos/escola-childcare-irlanda-rotina-trabalho" type="internal">Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho</ArticleLink>
-      <ArticleLink href="/artigos/como-matricular-crianca-escola-irlanda-recem-chegado" type="internal">Como matricular uma criança na escola na Irlanda sendo recém-chegado</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/mudar-irlanda-com-filhos-planejamento", label: "Mudar para a Irlanda com filhos: o que muda no planejamento" },
+          { href: "/artigos/escola-childcare-irlanda-rotina-trabalho", label: "Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho" },
+          { href: "/artigos/como-matricular-crianca-escola-irlanda-recem-chegado", label: "Como matricular uma criança na escola na Irlanda sendo recém-chegado" },
+        ]}
+      />
     </>
   ),
 };

@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink, ArticleSteps } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink, ArticleSteps } from "@/components/article";
 
 const article = {
   slug: "quanto-tempo-demora-stamp-4-eufam-etapas",
@@ -45,11 +45,14 @@ const article = {
 
       <h2>{"Viagens"}</h2>
       <p>{"O ISD informa que viagens curtas não afetam a aplicação; períodos prolongados devem ser comunicados conforme orientação atual."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/conjuge-nao-europeu-trabalhar-enquanto-aguarda-stamp-4-eufam" type="internal">O cônjuge não europeu pode trabalhar enquanto aguarda o Stamp 4 EUFAM?</ArticleLink>
-      <ArticleLink href="/artigos/depois-aprovacao-stamp-4-eufam-registro-irp" type="internal">Depois da aprovação do Stamp 4 EUFAM: registro, IRP e próximos passos</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/conjuge-nao-europeu-trabalhar-enquanto-aguarda-stamp-4-eufam", label: "O cônjuge não europeu pode trabalhar enquanto aguarda o Stamp 4 EUFAM?" },
+          { href: "/artigos/depois-aprovacao-stamp-4-eufam-registro-irp", label: "Depois da aprovação do Stamp 4 EUFAM: registro, IRP e próximos passos" },
+        ]}
+      />
     </>
   ),
 };

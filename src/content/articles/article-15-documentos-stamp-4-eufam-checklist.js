@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "documentos-stamp-4-eufam-checklist",
@@ -56,12 +56,15 @@ const article = {
       <h2>{"Antes de enviar"}</h2>
       <p>{"Revise por pergunta: identidade está clara? relação comprovada? ambos vivem na Irlanda? Treaty Rights demonstrados? datas e endereços são consistentes? tudo que o portal pediu está anexado?"}</p>
       <p>{"Não envie arquivos irrelevantes “só para garantir”. Priorize prova relevante, legível e coerente."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/eu-treaty-rights-cidadao-europeu-irlanda" type="internal">EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/quanto-tempo-demora-stamp-4-eufam-etapas" type="internal">Quanto tempo demora o Stamp 4 EUFAM?</ArticleLink>
-      <ArticleLink href="/artigos/comprovante-endereco-irlanda-o-que-guardar" type="internal">Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/eu-treaty-rights-cidadao-europeu-irlanda", label: "EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda" },
+          { href: "/artigos/quanto-tempo-demora-stamp-4-eufam-etapas", label: "Quanto tempo demora o Stamp 4 EUFAM?" },
+          { href: "/artigos/comprovante-endereco-irlanda-o-que-guardar", label: "Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia" },
+        ]}
+      />
     </>
   ),
 };

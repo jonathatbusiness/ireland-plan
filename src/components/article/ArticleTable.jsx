@@ -8,7 +8,7 @@ export default function ArticleTable({ caption, columns = [], rows = [] }) {
       <div className="overflow-x-auto rounded-md border border-[color:var(--stone)]">
         <table className="min-w-[680px] w-full border-collapse bg-white/45 text-left text-base">
           {caption ? (
-            <caption className="caption-bottom px-4 py-3 text-left text-base text-[color:var(--muted)]">
+            <caption className="caption-bottom bg-[color:var(--green-500)] px-4 py-3 text-left text-base font-semibold text-white">
               {caption}
             </caption>
           ) : null}

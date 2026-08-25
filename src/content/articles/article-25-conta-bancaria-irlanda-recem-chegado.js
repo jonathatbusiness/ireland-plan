@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "conta-bancaria-irlanda-recem-chegado",
@@ -35,11 +35,14 @@ const article = {
 
       <h2>{"Segurança"}</h2>
       <p>{"Nunca compartilhe códigos; confirme beneficiários; cuidado com phishing; depósito de aluguel exige validação independente."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/pps-number-quando-pedir-para-que-serve" type="internal">PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber</ArticleLink>
-      <ArticleLink href="/artigos/comprovante-endereco-irlanda-o-que-guardar" type="internal">Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia</ArticleLink>
-      <ArticleLink href="/artigos/primeiro-salario-irlanda-income-tax-usc-prsi-payslip" type="internal">Primeiro salário na Irlanda: Income Tax, USC, PRSI e payslip</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
+          { href: "/artigos/comprovante-endereco-irlanda-o-que-guardar", label: "Comprovante de endereço na Irlanda: o que guardar desde o primeiro dia" },
+          { href: "/artigos/primeiro-salario-irlanda-income-tax-usc-prsi-payslip", label: "Primeiro salário na Irlanda: Income Tax, USC, PRSI e payslip" },
+        ]}
+      />
     </>
   ),
 };

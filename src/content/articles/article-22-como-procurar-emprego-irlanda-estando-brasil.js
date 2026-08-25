@@ -1,3 +1,4 @@
+﻿import Link from "next/link";
 import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
@@ -53,13 +54,22 @@ const article = {
       />
 
       <p>{"Depois de dezenas de candidaturas qualificadas, você terá dados melhores que opiniões genéricas."}</p>
-      <p>{"Se ninguém responde, revise cargo-alvo, CV, senioridade, direito de trabalho, data de mudança, aderência e portfólio."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
-      <ArticleLink href="/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro" type="internal">Ir todos juntos ou o cidadão europeu ir primeiro?</ArticleLink>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
+      <p>
+        {"Se ninguém responde, revise cargo-alvo, "}
+        <Link href="/artigos/como-fazer-curriculo-irlanda" className="font-bold text-[color:var(--orange)] hover:underline">
+          {"CV"}
+        </Link>
+        {", senioridade, direito de trabalho, data de mudança, aderência e portfólio."}
+      </p>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+          { href: "/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro", label: "Ir todos juntos ou o cidadão europeu ir primeiro?" },
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+        ]}
+      />
     </>
   ),
 };

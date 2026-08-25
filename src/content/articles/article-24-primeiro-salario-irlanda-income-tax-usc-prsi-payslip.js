@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "primeiro-salario-irlanda-income-tax-usc-prsi-payslip",
@@ -44,11 +44,14 @@ const article = {
       <p>{"Benefícios do empregador também podem ser tributáveis conforme as regras."}</p>
       <p>{"Ao comparar vagas, inclua commute, childcare e flexibilidade: salário bruto maior não garante renda familiar disponível maior."}</p>
       <p>{"Tax bands e taxas mudam. Use as regras do ano corrente."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
-      <ArticleLink href="/artigos/emergency-tax-irlanda-como-sair" type="internal">Emergency Tax na Irlanda: por que acontece e como sair dele</ArticleLink>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+          { href: "/artigos/emergency-tax-irlanda-como-sair", label: "Emergency Tax na Irlanda: por que acontece e como sair dele" },
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+        ]}
+      />
     </>
   ),
 };

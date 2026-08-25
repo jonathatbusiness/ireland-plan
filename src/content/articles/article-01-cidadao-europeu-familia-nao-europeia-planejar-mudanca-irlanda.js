@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -286,12 +286,15 @@ const article = {
         <li>{"As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil"}</li>
         <li>{"Primeiros dias na Irlanda: o que resolver primeiro"}</li>
       </ul>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro" type="internal">Ir todos juntos ou o cidadão europeu ir primeiro?</ArticleLink>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro", label: "Ir todos juntos ou o cidadão europeu ir primeiro?" },
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+        ]}
+      />
     </>
   ),
 };

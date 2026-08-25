@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -155,11 +155,14 @@ const article = {
       <p>{"É a que cria uma semana sustentável."}</p>
       
       <p>{"Uma família que economiza €300 de aluguel e perde 15 horas semanais em deslocamento talvez não tenha economizado de verdade."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/escola-childcare-irlanda-rotina-trabalho" type="internal">Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho</ArticleLink>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/escola-childcare-irlanda-rotina-trabalho", label: "Escola e childcare na Irlanda: como encaixar isso na rotina de trabalho" },
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+        ]}
+      />
     </>
   ),
 };

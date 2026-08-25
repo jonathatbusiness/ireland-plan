@@ -60,7 +60,6 @@ export default function Home() {
             <span className="timeline-marker">
               <CategoryIcon categoryId="start" size={24} />
             </span>
-            <p className="eyebrow">Comece por aqui</p>
             <h2 className="section-title mt-2">Comece por aqui</h2>
             <p className="mt-3 max-w-2xl text-[color:var(--text)]">
               Os conteúdos fundamentais para entender como funciona uma imigração familiar para a Irlanda.

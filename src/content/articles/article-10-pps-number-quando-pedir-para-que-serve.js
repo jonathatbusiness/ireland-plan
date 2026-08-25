@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -142,10 +142,13 @@ const article = {
         <li>{"acompanhar;"}</li>
         <li>{"depois, organizar Revenue quando começar a trabalhar."}</li>
       </ul>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/trabalhar-irlanda-cidadania-europeia" type="internal">Trabalhar na Irlanda com cidadania europeia: o que muda na prática</ArticleLink>
-      <ArticleLink href="/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro" type="internal">Primeiros dias na Irlanda: o que resolver primeiro</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
+          { href: "/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro", label: "Primeiros dias na Irlanda: o que resolver primeiro" },
+        ]}
+      />
     </>
   ),
 };

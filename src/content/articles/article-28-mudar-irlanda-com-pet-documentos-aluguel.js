@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "mudar-irlanda-com-pet-documentos-aluguel",
@@ -38,12 +38,15 @@ const article = {
       <h2>{"Levar junto ou depois?"}</h2>
       <p>{"Levar junto evita separação; levar depois pode permitir estabilizar moradia primeiro. A decisão depende de quem pode cuidar do animal e do risco de aluguel."}</p>
       <p>{"Inclua veterinário, alimentação, transporte, grooming/boarding quando aplicável e rotina de exercícios no orçamento."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/o-que-landlords-pedem-alugar-irlanda" type="internal">O que landlords e imobiliárias pedem para alugar na Irlanda?</ArticleLink>
-      <ArticleLink href="/artigos/acomodacao-temporaria-irlanda-enquanto-procura-aluguel" type="internal">Acomodação temporária na Irlanda: onde ficar enquanto procura aluguel</ArticleLink>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/o-que-landlords-pedem-alugar-irlanda", label: "O que landlords e imobiliárias pedem para alugar na Irlanda?" },
+          { href: "/artigos/acomodacao-temporaria-irlanda-enquanto-procura-aluguel", label: "Acomodação temporária na Irlanda: onde ficar enquanto procura aluguel" },
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+        ]}
+      />
     </>
   ),
 };

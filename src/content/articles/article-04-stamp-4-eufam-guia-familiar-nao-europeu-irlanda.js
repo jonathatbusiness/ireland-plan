@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -231,13 +231,20 @@ const article = {
       
       <h2>{"O erro mais comum de planejamento"}</h2>
       
-      <p>{"É organizar a mudança assim:"}</p>
-      
-      <ArticleCallout type="practical"><p>{"chegar → pedir Stamp 4 → vida resolvida."}</p></ArticleCallout>
-      
-      <p>{"A sequência real tem mais dependências:"}</p>
-      
-      <ArticleCallout type="practical"><p>{"chegar → comprovar relação + residência + Treaty Rights → aplicar → atravessar o processamento → registrar a permissão."}</p></ArticleCallout>
+      <ArticleCallout
+        type="practical"
+        title="A sequência real"
+        items={[
+          {
+            title: "Planejamento frágil",
+            description: "chegar → pedir Stamp 4 → vida resolvida.",
+          },
+          {
+            title: "Planejamento mais realista",
+            description: "chegar → comprovar relação + residência + Treaty Rights → aplicar → atravessar o processamento → registrar a permissão.",
+          },
+        ]}
+      />
       
       <p>{"Planeje dinheiro, trabalho e moradia levando isso em conta."}</p>
       
@@ -247,12 +254,15 @@ const article = {
       <ArticleFaqItem question="O cidadão europeu precisa obrigatoriamente estar empregado?"><p>{"Não. Emprego é uma das formas de exercício de Treaty Rights. Existem outras condições previstas."}</p></ArticleFaqItem>
       <ArticleFaqItem question="Um Residence Card emitido por outro país da UE vale para morar permanentemente na Irlanda?"><p>{"O ISD informa que um residence card emitido por outro Estado-Membro não autoriza por si só a permanência de longo prazo na Irlanda; o Residence Card para residência irlandesa deve ser emitido pelas autoridades irlandesas."}</p></ArticleFaqItem>
       </ArticleFaq>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/eu-treaty-rights-cidadao-europeu-irlanda" type="internal">EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/chegando-irlanda-cidadao-europeu-conjuge-nao-europeu" type="internal">Chegando à Irlanda: cidadão europeu + cônjuge não europeu</ArticleLink>
-      <ArticleLink href="/artigos/conjuge-nao-europeu-trabalhar-enquanto-aguarda-stamp-4-eufam" type="internal">O cônjuge não europeu pode trabalhar enquanto aguarda o Stamp 4 EUFAM?</ArticleLink>
-      <ArticleLink href="/artigos/pps-number-quando-pedir-para-que-serve" type="internal">PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/eu-treaty-rights-cidadao-europeu-irlanda", label: "EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda" },
+          { href: "/artigos/chegando-irlanda-cidadao-europeu-conjuge-nao-europeu", label: "Chegando à Irlanda: cidadão europeu + cônjuge não europeu" },
+          { href: "/artigos/conjuge-nao-europeu-trabalhar-enquanto-aguarda-stamp-4-eufam", label: "O cônjuge não europeu pode trabalhar enquanto aguarda o Stamp 4 EUFAM?" },
+          { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
+        ]}
+      />
     </>
   ),
 };

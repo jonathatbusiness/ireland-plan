@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -42,11 +42,20 @@ const article = {
     <>
       <p>{"Para uma família recém-chegada, a pergunta não é apenas:"}</p>
       
-      <ArticleCallout type="practical"><p>{"\"como matricular meu filho?\""}</p></ArticleCallout>
-      
-      <p>{"A pergunta operacional é:"}</p>
-      
-      <ArticleCallout type="practical"><p>{"\"como escola, trabalho e deslocamento vão caber no mesmo dia?\""}</p></ArticleCallout>
+      <ArticleCallout
+        type="practical"
+        title="A pergunta operacional"
+        items={[
+          {
+            title: "Pergunta inicial",
+            description: "\"como matricular meu filho?\"",
+          },
+          {
+            title: "Pergunta que resolve a rotina",
+            description: "\"como escola, trabalho e deslocamento vão caber no mesmo dia?\"",
+          },
+        ]}
+      />
       
       <h2>{"Comece pelos horários"}</h2>
       
@@ -166,10 +175,13 @@ const article = {
       </ul>
       
       <p>{"Se você não consegue responder, ainda não conhece suficientemente o bairro."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/mudar-irlanda-com-filhos-planejamento" type="internal">Mudar para a Irlanda com filhos: o que muda no planejamento</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/mudar-irlanda-com-filhos-planejamento", label: "Mudar para a Irlanda com filhos: o que muda no planejamento" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+        ]}
+      />
     </>
   ),
 };

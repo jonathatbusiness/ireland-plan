@@ -28,9 +28,10 @@ const calloutTypes = {
   },
 };
 
-export default function ArticleCallout({ type = "info", title, children }) {
+export default function ArticleCallout({ type = "info", title, children, items = [] }) {
   const config = calloutTypes[type] || calloutTypes.info;
   const Icon = config.icon;
+  const hasItems = items.length > 0;
 
   return (
     <aside className={`article-component rounded-md border p-5 ${config.className}`}>
@@ -45,7 +46,21 @@ export default function ArticleCallout({ type = "info", title, children }) {
               {title}
             </h2>
           ) : null}
-          <div className="article-nested mt-3">{children}</div>
+          {children ? <div className="article-nested mt-3">{children}</div> : null}
+          {hasItems ? (
+            <div className={children ? "mt-5 grid gap-5" : "mt-3 grid gap-5"}>
+              {items.map((item) => (
+                <section key={item.title} className="border-t border-[color:var(--stone)] pt-4 first:border-t-0 first:pt-0">
+                  <h3 className="font-serif text-lg font-bold leading-tight text-[color:var(--green-900)]">
+                    {item.title}
+                  </h3>
+                  <div className="article-nested mt-2">
+                    {item.children || <p>{item.description}</p>}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </aside>

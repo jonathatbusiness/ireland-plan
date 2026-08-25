@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleLink, ArticleTable } from "@/components/article";
+﻿import { ArticleCallout, ArticleLink, ArticleTable } from "@/components/article";
 
 const article = {
   slug: "casamento-de-facto-partner-familiares-eu-treaty-rights",
@@ -56,11 +56,14 @@ const article = {
 
       <h2>{"Cidadão irlandês"}</h2>
       <p>{"EU Treaty Rights normalmente tratam do cidadão EEA que se move para outro Estado participante. Em regra não se aplicam da mesma forma a irlandês vivendo na Irlanda, salvo situações específicas."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/eu-treaty-rights-cidadao-europeu-irlanda" type="internal">EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/documentos-stamp-4-eufam-checklist" type="internal">Documentos para o Stamp 4 EUFAM: checklist para organizar a aplicação</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/eu-treaty-rights-cidadao-europeu-irlanda", label: "EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda" },
+          { href: "/artigos/documentos-stamp-4-eufam-checklist", label: "Documentos para o Stamp 4 EUFAM: checklist para organizar a aplicação" },
+        ]}
+      />
     </>
   ),
 };

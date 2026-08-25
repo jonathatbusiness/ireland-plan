@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "depois-aprovacao-stamp-4-eufam-registro-irp",
@@ -42,10 +42,13 @@ const article = {
           "anotar validade e revisar antes do vencimento.",
         ]}
       />
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda" type="internal">Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/quanto-tempo-demora-stamp-4-eufam-etapas" type="internal">Quanto tempo demora o Stamp 4 EUFAM?</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/stamp-4-eufam-guia-familiar-nao-europeu-irlanda", label: "Stamp 4 EUFAM: guia para o familiar não europeu na Irlanda" },
+          { href: "/artigos/quanto-tempo-demora-stamp-4-eufam-etapas", label: "Quanto tempo demora o Stamp 4 EUFAM?" },
+        ]}
+      />
     </>
   ),
 };

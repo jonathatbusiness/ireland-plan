@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -186,21 +186,31 @@ const article = {
       
       <h2>{"A pergunta correta"}</h2>
       
-      <p>{"Em vez de:"}</p>
-      
-      <ArticleCallout type="practical"><p>{"\"qual estratégia é melhor?\""}</p></ArticleCallout>
-      
-      <p>{"pergunte:"}</p>
-      
-      <ArticleCallout type="practical"><p>{"\"qual estratégia deixa menos problemas críticos acontecendo ao mesmo tempo?\""}</p></ArticleCallout>
+      <ArticleCallout
+        type="practical"
+        title="Troque a pergunta"
+        items={[
+          {
+            title: "Em vez de",
+            description: "\"qual estratégia é melhor?\"",
+          },
+          {
+            title: "Pergunte",
+            description: "\"qual estratégia deixa menos problemas críticos acontecendo ao mesmo tempo?\"",
+          },
+        ]}
+      />
       
       <p>{"Esse é o critério mais útil."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/cidadao-europeu-familia-nao-europeia-planejar-mudanca-irlanda" type="internal">Cidadão europeu + família não europeia: como planejar a mudança para a Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia" type="internal">Quanto dinheiro preparar para mudar para a Irlanda em família?</ArticleLink>
-      <ArticleLink href="/artigos/chegando-irlanda-cidadao-europeu-conjuge-nao-europeu" type="internal">Chegando à Irlanda: cidadão europeu + cônjuge não europeu</ArticleLink>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/cidadao-europeu-familia-nao-europeia-planejar-mudanca-irlanda", label: "Cidadão europeu + família não europeia: como planejar a mudança para a Irlanda" },
+          { href: "/artigos/quanto-dinheiro-preparar-mudar-irlanda-familia", label: "Quanto dinheiro preparar para mudar para a Irlanda em família?" },
+          { href: "/artigos/chegando-irlanda-cidadao-europeu-conjuge-nao-europeu", label: "Chegando à Irlanda: cidadão europeu + cônjuge não europeu" },
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+        ]}
+      />
     </>
   ),
 };

@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -147,11 +147,14 @@ const article = {
       </ul>
       
       <p>{"Por isso, trabalho não é apenas carreira nesse projeto. É infraestrutura migratória e financeira."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/eu-treaty-rights-cidadao-europeu-irlanda" type="internal">EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda</ArticleLink>
-      <ArticleLink href="/artigos/pps-number-quando-pedir-para-que-serve" type="internal">PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber</ArticleLink>
-      <ArticleLink href="/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro" type="internal">Ir todos juntos ou o cidadão europeu ir primeiro?</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/eu-treaty-rights-cidadao-europeu-irlanda", label: "EU Treaty Rights: o que o cidadão europeu precisa cumprir na Irlanda" },
+          { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
+          { href: "/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro", label: "Ir todos juntos ou o cidadão europeu ir primeiro?" },
+        ]}
+      />
     </>
   ),
 };

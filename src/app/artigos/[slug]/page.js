@@ -1,11 +1,17 @@
 import { notFound } from "next/navigation";
 import ArticleCard from "@/components/article/ArticleCard";
 import ArticleDisclaimer from "@/components/article/ArticleDisclaimer";
-import ArticleHeader from "@/components/article/ArticleHeader";
-import ResumeArticleCta, { shouldShowResumeCta } from "@/components/article/ResumeArticleCta";
+import ArticleHeader, {
+  ArticleHeroImage,
+} from "@/components/article/ArticleHeader";
+import ResumeArticleCta from "@/components/article/ResumeArticleCta";
 import ArticleSources from "@/components/article/ArticleSources";
 import { absoluteUrl, siteConfig } from "@/config/site";
-import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/articles";
+import {
+  getAllArticles,
+  getArticleBySlug,
+  getRelatedArticles,
+} from "@/lib/articles";
 import author from "@/content/authors/jonatha-teixeira";
 
 export function generateStaticParams() {
@@ -74,20 +80,29 @@ export default async function ArticlePage({ params }) {
   };
 
   return (
-    <article className="mx-auto max-w-5xl px-5 py-14 lg:px-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <ArticleHeader article={article} />
-      <div className="article-body mt-10 max-w-3xl">
-        {article.content}
-      </div>
-      {shouldShowResumeCta(article) ? (
-        <div className="mt-10 max-w-3xl">
-          <ResumeArticleCta />
+    <article className="article-page-shell mx-auto max-w-7xl px-5 pb-10 pt-0 lg:px-8 lg:pb-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <section className="article-hero-band">
+        <ArticleHeroImage article={article} />
+        <div className="article-hero-title-panel">
+          <ArticleHeader article={article} titleOnly />
         </div>
-      ) : null}
-      <div className="mt-10 max-w-3xl">
-        <ArticleDisclaimer />
-        <ArticleSources sources={article.sources} />
+      </section>
+      <div className="article-content-grid grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(17rem,1fr)] lg:items-start">
+        <div className="article-main-column min-w-0">
+          <ArticleHeader article={article} className="article-mobile-header" />
+          <div className="article-body mt-10">{article.content}</div>
+          <div className="mt-10">
+            <ArticleDisclaimer />
+            <ArticleSources sources={article.sources} />
+          </div>
+        </div>
+        <aside className="article-sidebar lg:sticky lg:top-28">
+          <ResumeArticleCta />
+        </aside>
       </div>
       <section className="section-block">
         <h2 className="section-title">Artigos relacionados</h2>

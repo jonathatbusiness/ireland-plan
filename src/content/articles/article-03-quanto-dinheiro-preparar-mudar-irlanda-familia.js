@@ -1,4 +1,4 @@
-import {
+﻿import {
   ArticleCallout,
   ArticleFaq,
   ArticleFaqItem,
@@ -223,11 +223,14 @@ const article = {
       <ArticleCallout type="practical"><p>{"\"qual reserva me permite tomar decisões boas depois que eu chegar?\""}</p></ArticleCallout>
       
       <p>{"Esse é um número muito mais útil."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro" type="internal">Ir todos juntos ou o cidadão europeu ir primeiro?</ArticleLink>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/5-cidades-irlanda-familia-cidadao-europeu" type="internal">As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro", label: "Ir todos juntos ou o cidadão europeu ir primeiro?" },
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
+        ]}
+      />
     </>
   ),
 };

@@ -1,4 +1,4 @@
-import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
+﻿import { ArticleCallout, ArticleChecklist, ArticleLink } from "@/components/article";
 
 const article = {
   slug: "comprovante-endereco-irlanda-o-que-guardar",
@@ -41,12 +41,15 @@ const article = {
       />
 
       <p>{"Um documento aceito pelo PPSN não é automaticamente aceito por banco ou imigração."}</p>
-
-      <h2>{"Leia também"}</h2>
-      <ArticleLink href="/artigos/como-conseguir-moradia-irlanda-recem-chegado" type="internal">Como conseguir moradia na Irlanda sendo recém-chegado</ArticleLink>
-      <ArticleLink href="/artigos/pps-number-quando-pedir-para-que-serve" type="internal">PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber</ArticleLink>
-      <ArticleLink href="/artigos/documentos-stamp-4-eufam-checklist" type="internal">Documentos para o Stamp 4 EUFAM: checklist para organizar a aplicação</ArticleLink>
-      <ArticleLink href="/artigos/o-que-landlords-pedem-alugar-irlanda" type="internal">O que landlords e imobiliárias pedem para alugar na Irlanda?</ArticleLink>
+      <ArticleLink
+        type="internal"
+        items={[
+          { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
+          { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
+          { href: "/artigos/documentos-stamp-4-eufam-checklist", label: "Documentos para o Stamp 4 EUFAM: checklist para organizar a aplicação" },
+          { href: "/artigos/o-que-landlords-pedem-alugar-irlanda", label: "O que landlords e imobiliárias pedem para alugar na Irlanda?" },
+        ]}
+      />
     </>
   ),
 };
