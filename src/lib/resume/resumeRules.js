@@ -1,4 +1,4 @@
-export const TOTAL_STEPS = 9;
+export const TOTAL_STEPS = 8;
 
 export const workAuthorisationOptions = [
   {
@@ -42,12 +42,6 @@ export const sectionHelp = {
     professional:
       "Mostre o tipo de problema que você resolve, sua área de especialidade e as competências mais relevantes para a vaga. Evite frases genéricas.",
   },
-  skills: {
-    entry:
-      "Priorize habilidades úteis para a função: customer service, teamwork, cleaning, cash handling, food preparation, safety, time management e outras que você realmente possui.",
-    professional:
-      "Priorize competências técnicas e profissionais que aparecem na vaga ou ajudam o recrutador a entender rapidamente seu perfil.",
-  },
   experience: {
     entry:
       "Não esconda experiência de outra área. Reescreva responsabilidades antigas pelo que elas transferem para a vaga atual.",
@@ -76,7 +70,7 @@ export const sectionHelp = {
     entry:
       "Antes de salvar, revise se o CV está curto, claro e adaptado à vaga. O documento final fica em inglês.",
     professional:
-      "Antes de salvar, confira se profile, skills e experiências conversam com a vaga e não listam informações sem relação.",
+      "Antes de salvar, confira se profile e experiências conversam com a vaga e não listam informações sem relação.",
   },
 };
 

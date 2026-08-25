@@ -51,7 +51,6 @@ const defaultData = {
     workAuthorisation: "",
   },
   profile: "",
-  skills: ["Customer Service", "Teamwork", "Time Management"],
   experiences: [emptyExperience()],
   education: [emptyEducation()],
   certifications: [""],
@@ -63,7 +62,6 @@ const steps = [
   "Vaga desejada",
   "Dados pessoais",
   "Resumo profissional",
-  "Principais habilidades",
   "Experiência",
   "Formação",
   "Certificações",
@@ -73,8 +71,7 @@ const steps = [
 
 const stepNotes = {
   3: "Pode escrever em português ou inglês. O gerador não traduz automaticamente; use o prompt para pedir uma versão em inglês.",
-  4: "Coloque até 10 habilidades, uma por linha.",
-  8: "Coloque apenas informações que ajudem a candidatura, uma por linha.",
+  7: "Coloque apenas informações que ajudem a candidatura, uma por linha.",
 };
 
 function Field({ label, children, help, error }) {
@@ -103,7 +100,8 @@ export default function ResumeGenerator() {
   const [data, setData] = useState(() => {
     const loaded = loadResumeDraft(defaultData);
     const storedModel = loaded.coverLetterModel === "direct" ? "standard" : loaded.coverLetterModel;
-    return { ...loaded, coverLetterModel: storedModel || defaultCoverLetterModel(loaded.applicationType) };
+    const { skills: _legacySkills, ...cleaned } = loaded;
+    return { ...cleaned, coverLetterModel: storedModel || defaultCoverLetterModel(loaded.applicationType) };
   });
   const [promptKey, setPromptKey] = useState("");
 
@@ -115,7 +113,7 @@ export default function ResumeGenerator() {
     saveResumeStep(step);
   }, [step]);
 
-  const helpText = sectionHelp[["application", "personal", "profile", "skills", "experience", "education", "certifications", "additional", "review"][step - 1]][data.applicationType];
+  const helpText = sectionHelp[["application", "personal", "profile", "experience", "education", "certifications", "additional", "review"][step - 1]][data.applicationType];
   const resumeHtml = useMemo(() => buildResumeHTML(data), [data]);
   const coverLetterText = useMemo(() => buildCoverLetterText(data, data.coverLetterModel), [data]);
   const coverLetterHtml = useMemo(() => buildCoverLetterHTML(data, data.coverLetterModel), [data]);
@@ -304,20 +302,6 @@ export default function ResumeGenerator() {
 
           {step === 4 ? (
             <div className="resume-stack">
-              <div className="resume-field">
-                <textarea
-                  aria-label="Principais habilidades"
-                  value={(data.skills || []).join("\n")}
-                  onChange={(event) => patch({ skills: event.target.value.split(/\r?\n/).slice(0, 10) })}
-                  placeholder={data.applicationType === "professional" ? "Ex.: Figma\nStakeholder Management\nProject Coordination" : "Ex.: Customer Service\nTeamwork\nTime Management"}
-                  rows={8}
-                />
-              </div>
-            </div>
-          ) : null}
-
-          {step === 5 ? (
-            <div className="resume-stack">
               {data.experiences.map((item, index) => (
                 <ExperienceEditor
                   key={item.id}
@@ -337,7 +321,7 @@ export default function ResumeGenerator() {
             </div>
           ) : null}
 
-          {step === 6 ? (
+          {step === 5 ? (
             <div className="resume-stack">
               {data.education.map((item, index) => (
                 <EducationEditor key={item.id} item={item} onChange={(nextItem) => updateArray("education", index, nextItem)} onRemove={() => removeArray("education", index)} />
@@ -349,8 +333,8 @@ export default function ResumeGenerator() {
             </div>
           ) : null}
 
-          {step === 7 ? <ListEditor label="Certificação ou treinamento" items={data.certifications} onChange={(items) => patch({ certifications: items })} placeholder="Ex.: Manual Handling" /> : null}
-          {step === 8 ? (
+          {step === 6 ? <ListEditor label="Certificação ou treinamento" items={data.certifications} onChange={(items) => patch({ certifications: items })} placeholder="Ex.: Manual Handling" /> : null}
+          {step === 7 ? (
             <div className="resume-stack">
               <div className="resume-field">
                 <textarea
@@ -364,7 +348,7 @@ export default function ResumeGenerator() {
             </div>
           ) : null}
 
-          {step === 9 ? (
+          {step === 8 ? (
             <div className="resume-stack">
               {data.experiences.length > 4 || data.certifications.length > 6 ? (
                 <p className="resume-warning">Seu CV pode ficar longo para uma candidatura comum na Irlanda. Revise informações antigas ou pouco relacionadas antes de salvar.</p>

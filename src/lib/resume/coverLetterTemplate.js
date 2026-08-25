@@ -5,7 +5,6 @@ export function buildCoverLetterText(data, model = "transferable") {
   const company = data.targetCompany ? ` at ${data.targetCompany}` : "";
   const name = data.personal?.fullName || "";
   const profile = data.profile || "";
-  const skills = (data.skills || []).filter(Boolean).slice(0, 5).join(", ");
   const firstExperience = (data.experiences || []).find((item) => item.jobTitle || item.company);
   const experienceLine = firstExperience
     ? `My background includes experience as ${firstExperience.jobTitle || "a professional"}${firstExperience.company ? ` with ${firstExperience.company}` : ""}.`
@@ -14,14 +13,14 @@ export function buildCoverLetterText(data, model = "transferable") {
   const opener = `Dear Hiring Manager,\n\nI am applying for ${rolePhrase}${company}.`;
 
   if (model === "professional") {
-    return `${opener} I am interested in this opportunity because it aligns with my professional experience, skills and career focus.\n\n${profile || experienceLine} ${skills ? `My relevant skills include ${skills}.` : ""}\n\nI aim to bring clear communication, ownership and practical problem-solving to the role, while adapting my experience to the needs of the team and organisation.\n\nThank you for considering my application. I would welcome the opportunity to discuss my fit for the position.\n\nKind regards,\n${name}`.trim();
+    return `${opener} I am interested in this opportunity because it aligns with my professional experience and career focus.\n\n${profile || experienceLine}\n\nI aim to bring clear communication, ownership and practical problem-solving to the role, while adapting my experience to the needs of the team and organisation.\n\nThank you for considering my application. I would welcome the opportunity to discuss my fit for the position.\n\nKind regards,\n${name}`.trim();
   }
 
   if (model === "transferable") {
-    return `${opener} I am keen to contribute to the team and bring a reliable, practical and customer-focused approach to the role.\n\n${experienceLine} ${skills ? `Relevant transferable skills include ${skills}.` : ""}\n\nI understand the importance of punctuality, teamwork, following procedures and maintaining a high standard of work in a busy environment.\n\nThank you for considering my application. I would welcome the opportunity to discuss the role further.\n\nKind regards,\n${name}`.trim();
+    return `${opener} I am keen to contribute to the team and bring a reliable, practical and customer-focused approach to the role.\n\n${experienceLine}\n\nI understand the importance of punctuality, teamwork, following procedures and maintaining a high standard of work in a busy environment.\n\nThank you for considering my application. I would welcome the opportunity to discuss the role further.\n\nKind regards,\n${name}`.trim();
   }
 
-  return `${opener} I believe my background, skills and interest in the position provide a solid match for the role.\n\n${profile || experienceLine} ${skills ? `Relevant strengths include ${skills}.` : ""}\n\nI would bring a dependable, collaborative approach and a willingness to contribute to the team while continuing to develop in the role.\n\nThank you for considering my application. I would welcome the opportunity to discuss how I can contribute to your team.\n\nKind regards,\n${name}`.trim();
+  return `${opener} I believe my background and interest in the position provide a solid match for the role.\n\n${profile || experienceLine}\n\nI would bring a dependable, collaborative approach and a willingness to contribute to the team while continuing to develop in the role.\n\nThank you for considering my application. I would welcome the opportunity to discuss how I can contribute to your team.\n\nKind regards,\n${name}`.trim();
 }
 
 export function buildCoverLetterSubject(data) {
