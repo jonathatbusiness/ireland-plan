@@ -107,6 +107,15 @@ const article = {
       <h2>{"Contact Details: o que colocar no topo do CV"}</h2>
       <p>{"O início deve permitir que o recrutador identifique e contate você facilmente: nome, localização, telefone, e-mail, LinkedIn quando relevante e portfólio quando relevante."}</p>
       <p>{"Evite transformar essa área em ficha cadastral. Não há necessidade de incluir por padrão foto, data de nascimento, gênero, estado civil ou nacionalidade."}</p>
+      <ArticleCallout
+        type="warning"
+        title="Atenção ao endereço no CV"
+        items={[
+          "Não coloque rua, número, complemento ou endereço completo no currículo.",
+          "Use apenas cidade e país, por exemplo: Dublin, Ireland ou São Paulo, Brazil.",
+          "Não invente uma localização na Irlanda. Se ainda estiver no Brasil, informe sua localização real e, quando fizer sentido, a previsão de mudança.",
+        ]}
+      />
 
       <h2>{"Nacionalidade ou direito de trabalhar na Irlanda?"}</h2>
       <p>{"Se a informação for relevante para eliminar uma dúvida do recrutador, work authorisation é mais útil que nacionalidade."}</p>

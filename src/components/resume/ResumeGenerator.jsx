@@ -99,9 +99,6 @@ export default function ResumeGenerator() {
     return { ...loaded, coverLetterModel: loaded.coverLetterModel || defaultCoverLetterModel(loaded.applicationType) };
   });
   const [promptKey, setPromptKey] = useState("");
-  const [showOptionalLinks, setShowOptionalLinks] = useState(
-    () => data.applicationType === "professional" || Boolean(data.personal.linkedin || data.personal.portfolio),
-  );
 
   useEffect(() => {
     saveResumeDraft(data);
@@ -158,7 +155,6 @@ export default function ResumeGenerator() {
       setData(defaultData);
       setStep(1);
       setPromptKey("");
-      setShowOptionalLinks(false);
     }
   }
 
@@ -205,10 +201,15 @@ export default function ResumeGenerator() {
                       name="applicationType"
                       checked={data.applicationType === value}
                       onChange={() => {
-                        patch({ applicationType: value, coverLetterModel: defaultCoverLetterModel(value) });
-                        if (value === "professional") {
-                          setShowOptionalLinks(true);
-                        }
+                        setData((current) => ({
+                          ...current,
+                          applicationType: value,
+                          coverLetterModel: defaultCoverLetterModel(value),
+                          personal:
+                            value === "entry"
+                              ? { ...current.personal, linkedin: "", portfolio: "" }
+                              : current.personal,
+                        }));
                       }}
                     />
                     <span>{label}</span>
@@ -236,8 +237,8 @@ export default function ResumeGenerator() {
               <Field label="Nome completo" error={!data.personal.fullName.trim() ? "Informe seu nome completo." : ""}>
                 <input value={data.personal.fullName} onChange={(event) => patchPersonal({ fullName: event.target.value })} />
               </Field>
-              <Field label="Endereço / localização" help="Não invente um endereço na Irlanda. Use apenas uma localização real. Se ainda estiver fora do país, informe sua localização real e previsão de mudança quando necessário.">
-                <input value={data.personal.address} onChange={(event) => patchPersonal({ address: event.target.value })} placeholder="Ex.: Dublin 8, Dublin" />
+              <Field label="Cidade e país" help="Não coloque rua, número ou endereço completo. Use apenas cidade/país reais. Se ainda estiver fora da Irlanda, informe sua localização real e previsão de mudança quando necessário.">
+                <input value={data.personal.address} onChange={(event) => patchPersonal({ address: event.target.value })} placeholder="Ex.: Dublin, Ireland" />
               </Field>
               <div className="resume-two-cols">
                 <Field label="Telefone" error={!data.personal.email.trim() && !data.personal.phone.trim() ? "Informe e-mail ou telefone." : ""}>
@@ -247,20 +248,16 @@ export default function ResumeGenerator() {
                   <input type="email" value={data.personal.email} onChange={(event) => patchPersonal({ email: event.target.value })} />
                 </Field>
               </div>
-              {showOptionalLinks ? (
+              {data.applicationType === "professional" ? (
                 <div className="resume-two-cols">
-                  <Field label="LinkedIn" help={data.applicationType === "professional" ? "Recomendado se estiver atualizado." : "Opcional para vagas de entrada."}>
+                  <Field label="LinkedIn" help="Recomendado se estiver atualizado.">
                     <input value={data.personal.linkedin} onChange={(event) => patchPersonal({ linkedin: event.target.value })} />
                   </Field>
-                  <Field label="Portfolio / website" help={data.applicationType === "professional" ? "Use quando fortalecer a candidatura." : "Opcional."}>
+                  <Field label="Portfolio / website" help="Use quando fortalecer a candidatura.">
                     <input value={data.personal.portfolio} onChange={(event) => patchPersonal({ portfolio: event.target.value })} />
                   </Field>
                 </div>
-              ) : (
-                <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setShowOptionalLinks(true)}>
-                  Adicionar LinkedIn / portfolio
-                </button>
-              )}
+              ) : null}
               <Field label="Direito de trabalhar na Irlanda">
                 <select value={data.personal.workAuthorisation} onChange={(event) => patchPersonal({ workAuthorisation: event.target.value })}>
                   {workAuthorisationOptions.map((item) => (

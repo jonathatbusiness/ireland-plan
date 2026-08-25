@@ -1,9 +1,19 @@
+const applicationGuidance = {
+  entry:
+    "For entry-level or operational roles, prioritise transferable skills, reliability, availability, customer service, teamwork, following procedures, cleaning/organisation, safety and fast-paced routines. Keep the wording compact and practical. Avoid overemphasising unrelated specialist background.",
+  professional:
+    "For professional or specialised roles, prioritise relevant expertise, tools, processes, scope, ownership, stakeholders, outcomes and technical skills. Give more weight to experience, education, certifications, LinkedIn or portfolio only when they are relevant and provided.",
+};
+
 function context(data) {
+  const applicationType = data.applicationType || "entry";
+
   return [
     "You are helping me prepare a CV and Cover Letter for the Irish job market.",
     `Target role: ${data.targetRole || "Not provided"}`,
     `Target company: ${data.targetCompany || "Not provided"}`,
-    `Application type: ${data.applicationType || "entry"}`,
+    `Application type: ${applicationType}`,
+    `Application guidance: ${applicationGuidance[applicationType] || applicationGuidance.entry}`,
     data.jobDescription ? `Job description:\n${data.jobDescription}` : "Job description: Not provided",
     "My notes may be written in Portuguese or English.",
     "Translate Portuguese content into natural English when needed.",
