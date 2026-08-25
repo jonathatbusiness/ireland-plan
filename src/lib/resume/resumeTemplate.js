@@ -13,25 +13,27 @@ function documentShell(title, body) {
   <style>
     @page { size: A4; margin: 18mm 16mm; }
     * { box-sizing: border-box; }
-    body { margin: 0; color: #1f2933; background: #f4f4f2; font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; }
+    body { margin: 0; color: #1f2933; background: #f4f4f2; font-family: Arial, Helvetica, sans-serif; font-size: 10.3pt; line-height: 1.45; }
     .page { width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; padding: 18mm 16mm; }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: 22pt; line-height: 1.1; letter-spacing: 0; text-transform: uppercase; }
-    h2 { margin-top: 16pt; border-bottom: 1px solid #b8bec4; padding-bottom: 3pt; font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; }
-    h3 { font-size: 10.5pt; }
+    h1 { font-size: 22pt; line-height: 1.08; letter-spacing: 0; font-weight: 700; }
+    h2 { margin: 0 0 5pt; border-bottom: 1px solid #c7cdd3; padding-bottom: 3pt; font-size: 10.8pt; line-height: 1.25; letter-spacing: 0; text-transform: uppercase; font-weight: 700; }
+    h3 { font-size: 10.5pt; line-height: 1.3; }
     a { color: #1f2933; text-decoration: none; }
     ul { margin: 5pt 0 0 14pt; padding: 0; }
-    li { margin: 2pt 0; }
-    .contact { margin-top: 6pt; color: #39434d; }
-    .contact span + span::before { content: " | "; color: #7b8794; }
-    .section { break-inside: avoid; }
-    .item { margin-top: 9pt; break-inside: avoid; }
-    .item-head { display: flex; justify-content: space-between; gap: 14pt; font-weight: 700; }
-    .item-meta { color: #52606d; font-weight: 400; }
-    .skills { display: flex; flex-wrap: wrap; gap: 4pt 8pt; margin-top: 6pt; padding: 0; list-style: none; }
-    .skills li::after { content: ","; }
-    .skills li:last-child::after { content: ""; }
-    .small { color: #52606d; }
+    li { margin: 2.2pt 0; padding-left: 1pt; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 3pt 7pt; margin-top: 7pt; color: #39434d; line-height: 1.35; }
+    .contact-sep { color: #8a949d; }
+    .section { margin-top: 14pt; }
+    .section, .item { break-inside: avoid; }
+    .item { margin-top: 9pt; }
+    .item:first-of-type { margin-top: 7pt; }
+    .item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14pt; font-weight: 700; }
+    .item-head h3 { flex: 1; min-width: 0; }
+    .item-meta { flex: 0 0 auto; color: #52606d; font-weight: 400; white-space: nowrap; }
+    .small { margin-top: 1.5pt; color: #52606d; }
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24pt; row-gap: 2.2pt; margin-top: 6pt; padding-left: 14pt; }
+    .skills li { margin: 0; }
     @media screen { body { padding: 18px; } .page { box-shadow: 0 18px 40px rgba(0,0,0,.15); } }
     @media print { body { background: #fff; } .page { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; } }
   </style>
@@ -52,24 +54,39 @@ function link(label, href) {
 function contactLine(data) {
   const personal = data.personal || {};
   const parts = [
-    personal.address,
+    personal.address ? escapeHtml(personal.address) : "",
     personal.phone ? link(personal.phone, `tel:${personal.phone}`) : "",
     personal.email ? link(personal.email, `mailto:${personal.email}`) : "",
     personal.linkedin ? link("LinkedIn", personal.linkedin) : "",
     personal.portfolio ? link("Portfolio", personal.portfolio) : "",
   ].filter(Boolean);
 
-  return parts.length ? `<p class="contact">${parts.map((part) => `<span>${part}</span>`).join("")}</p>` : "";
+  if (!parts.length) {
+    return "";
+  }
+
+  return `<p class="contact">${parts
+    .map((part, index) => `${index ? '<span class="contact-sep" aria-hidden="true">|</span>' : ""}<span>${part}</span>`)
+    .join("")}</p>`;
+}
+
+function normaliseBulletItems(items = []) {
+  const source = Array.isArray(items) ? items : [items];
+
+  return source
+    .flatMap((item) => String(item || "").split(/\r?\n/))
+    .map((item) => item.trim())
+    .filter((item) => item && item.toLowerCase() !== "undefined" && item.toLowerCase() !== "null");
 }
 
 function bullets(items = []) {
-  const clean = items.map(escapeHtml).filter(Boolean);
+  const clean = normaliseBulletItems(items).map(escapeHtml);
   return clean.length ? `<ul>${clean.map((item) => `<li>${item}</li>`).join("")}</ul>` : "";
 }
 
 function renderExperience(data) {
-  const items = sortReverseChronological(data.experiences).filter(
-    (item) => item.jobTitle || item.company || item.bullets?.some(Boolean),
+  const items = sortReverseChronological(data.experiences || []).filter(
+    (item) => item && (item.jobTitle || item.company || normaliseBulletItems(item.bullets).length),
   );
 
   if (!items.length) {
@@ -86,7 +103,7 @@ function renderExperience(data) {
         const context = escapeHtml(item.companyContext);
 
         return `<article class="item">
-          <div class="item-head"><h3>${title || "Experience"}</h3><p class="item-meta">${escapeHtml(date)}</p></div>
+          <div class="item-head"><h3>${title || "Experience"}</h3>${date ? `<p class="item-meta">${escapeHtml(date)}</p>` : ""}</div>
           ${location ? `<p class="small">${location}</p>` : ""}
           ${context ? `<p class="small">${context}</p>` : ""}
           ${bullets(item.bullets)}
@@ -97,7 +114,7 @@ function renderExperience(data) {
 }
 
 function renderEducation(data) {
-  const items = sortReverseChronological(data.education).filter((item) => item.course || item.institution);
+  const items = sortReverseChronological(data.education || []).filter((item) => item && (item.course || item.institution));
 
   if (!items.length) {
     return "";
@@ -110,7 +127,7 @@ function renderEducation(data) {
         const title = [item.course, item.institution].map(escapeHtml).filter(Boolean).join(" | ");
         const date = formatDateRange(item.startDate, item.endDate, item.current);
         return `<article class="item">
-          <div class="item-head"><h3>${title}</h3><p class="item-meta">${escapeHtml(date)}</p></div>
+          <div class="item-head"><h3>${title}</h3>${date ? `<p class="item-meta">${escapeHtml(date)}</p>` : ""}</div>
           ${item.location ? `<p class="small">${escapeHtml(item.location)}</p>` : ""}
         </article>`;
       })
@@ -119,7 +136,7 @@ function renderEducation(data) {
 }
 
 function renderSimpleSection(title, items) {
-  const clean = (items || []).map(escapeHtml).filter(Boolean);
+  const clean = normaliseBulletItems(items);
 
   if (!clean.length) {
     return "";
@@ -132,8 +149,16 @@ export function buildResumeHTML(data) {
   const personal = data.personal || {};
   const name = escapeHtml(personal.fullName || "Your Name");
   const profile = escapeHtml(data.profile);
-  const skills = (data.skills || []).map(escapeHtml).filter(Boolean);
+  const skills = normaliseBulletItems(data.skills).slice(0, 10).map(escapeHtml);
   const workAuthorisation = escapeHtml(getWorkAuthorisationOutput(personal.workAuthorisation));
+  const experience = renderExperience(data);
+  const education = renderEducation(data);
+  const certifications = renderSimpleSection("Certifications & Training", data.certifications);
+  const additional = renderSimpleSection("Additional Information", [workAuthorisation, ...(data.additional || [])]);
+
+  const coreSections = data.applicationType === "entry"
+    ? [experience, certifications, education]
+    : [experience, education, certifications];
 
   const body = `
     <header>
@@ -142,10 +167,8 @@ export function buildResumeHTML(data) {
     </header>
     ${profile ? `<section class="section"><h2>Professional Profile</h2><p>${profile}</p></section>` : ""}
     ${skills.length ? `<section class="section"><h2>Key Skills</h2><ul class="skills">${skills.map((item) => `<li>${item}</li>`).join("")}</ul></section>` : ""}
-    ${renderExperience(data)}
-    ${renderEducation(data)}
-    ${renderSimpleSection("Certifications & Training", data.certifications)}
-    ${renderSimpleSection("Additional Information", [workAuthorisation, ...(data.additional || [])])}
+    ${coreSections.join("")}
+    ${additional}
   `;
 
   return documentShell(`${personal.fullName || "CV"} - CV`, body);

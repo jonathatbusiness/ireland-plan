@@ -1,18 +1,18 @@
 export const coverLetterModels = [
   {
-    id: "transferable",
-    label: "Transferable Skills",
-    description: "Bom para primeiro emprego, mudança de área ou vaga operacional.",
+    id: "standard",
+    label: "Standard",
+    description: "Uso geral: equilibra experiência, habilidades e interesse pela vaga.",
   },
   {
     id: "professional",
     label: "Professional",
-    description: "Bom para vagas especializadas com experiência, formação ou portfolio.",
+    description: "Melhor para vagas qualificadas, com foco em experiência, especialização e impacto.",
   },
   {
-    id: "direct",
-    label: "Direct Application",
-    description: "Versão curta e objetiva para candidaturas digitais.",
+    id: "transferable",
+    label: "Transferable Skills",
+    description: "Melhor para entry-level, primeiro emprego na Irlanda ou mudança de área.",
   },
 ];
 

@@ -1,5 +1,6 @@
 export function normalizeWhitespace(value) {
-  return String(value || "").replace(/\s+/g, " ").trim();
+  const clean = String(value ?? "").replace(/\s+/g, " ").trim();
+  return /^(undefined|null)$/i.test(clean) ? "" : clean;
 }
 
 export function escapeHtml(value) {

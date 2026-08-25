@@ -6,7 +6,7 @@ import { FiMaximize2, FiMinus, FiPlus, FiPrinter } from "react-icons/fi";
 const A4_WIDTH = 794;
 const A4_HEIGHT = 1123;
 
-export default function ResumePreview({ title, html, buttonLabel, children }) {
+export default function ResumePreview({ title, description, html, buttonLabel, headerAction, children }) {
   const frameRef = useRef(null);
   const stageRef = useRef(null);
   const [scale, setScale] = useState(0.5);
@@ -55,8 +55,11 @@ export default function ResumePreview({ title, html, buttonLabel, children }) {
 
   return (
     <section className="resume-preview">
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-        <h3 className="font-serif text-xl font-black text-[color:var(--green-900)]">{title}</h3>
+      <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+        <div className="resume-preview-heading">
+          <h3 className="font-serif text-xl font-black text-[color:var(--green-900)]">{title}</h3>
+          {description ? <p>{description}</p> : null}
+        </div>
         <div className="resume-preview-actions">
           <button type="button" className="resume-zoom-btn" onClick={zoomOut} aria-label={`Diminuir zoom de ${title}`}>
             <FiMinus aria-hidden="true" />
@@ -73,6 +76,7 @@ export default function ResumePreview({ title, html, buttonLabel, children }) {
             <FiPrinter aria-hidden="true" />
             {buttonLabel}
           </button>
+          {headerAction}
         </div>
       </div>
       {children ? <div className="resume-preview-tools">{children}</div> : null}

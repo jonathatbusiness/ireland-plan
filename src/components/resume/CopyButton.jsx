@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { FiCheck, FiCopy } from "react-icons/fi";
 
-export default function CopyButton({ text, children = "Copiar" }) {
+export default function CopyButton({ text, children = "Copiar", className = "", iconOnly = false, title }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -17,9 +17,16 @@ export default function CopyButton({ text, children = "Copiar" }) {
   }
 
   return (
-    <button type="button" className="resume-btn resume-btn-secondary" onClick={copy} aria-live="polite">
+    <button
+      type="button"
+      className={`${iconOnly ? "resume-icon-btn resume-copy-icon-btn" : "resume-btn resume-btn-secondary"} ${className}`.trim()}
+      onClick={copy}
+      aria-label={title || (typeof children === "string" ? children : "Copiar")}
+      title={title}
+      aria-live="polite"
+    >
       {copied ? <FiCheck aria-hidden="true" /> : <FiCopy aria-hidden="true" />}
-      {copied ? "Copiado" : children}
+      {iconOnly ? <span className="sr-only">{copied ? "Copiado" : children}</span> : copied ? "Copiado" : children}
     </button>
   );
 }

@@ -1011,17 +1011,111 @@ button {
 
 .resume-cover-actions {
   display: grid;
-  gap: 0.7rem;
+  gap: 0.85rem;
+}
+
+.resume-preview-heading {
+  display: grid;
+  max-width: 42rem;
+  gap: 0.25rem;
+}
+
+.resume-preview-heading p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.resume-cover-models {
+  display: grid;
+  gap: 0.5rem;
+  border: 0;
+  padding: 0;
+}
+
+.resume-cover-models legend {
+  font-weight: 900;
+  color: var(--green-900);
+}
+
+.resume-cover-model-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.resume-cover-model-btn {
+  display: inline-flex;
+  min-height: 2.35rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid color-mix(in srgb, var(--green-900), transparent 68%);
+  border-radius: 6px;
+  background: white;
+  padding: 0.55rem 0.75rem;
+  color: var(--green-900);
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.resume-cover-model-btn:hover {
+  border-color: var(--green-900);
+  transform: translateY(-1px);
+}
+
+.resume-cover-model-btn.is-selected {
+  border-color: var(--green-900);
+  background: var(--green-900);
+  color: white;
+}
+
+.resume-cover-model-btn input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .resume-cover-subject {
   display: grid;
-  gap: 0.25rem;
+  gap: 0.35rem;
   color: var(--text);
 }
 
 .resume-cover-subject strong {
   color: var(--green-900);
+}
+
+.resume-cover-subject > div {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.resume-cover-subject span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.resume-copy-icon-btn {
+  flex: 0 0 auto;
+  width: 2.45rem;
+  height: 2.45rem;
+  border-color: color-mix(in srgb, var(--green-900), transparent 72%);
+  background: white;
+  color: var(--green-900);
+}
+
+.resume-copy-icon-btn:hover {
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
 .resume-preview-actions {
@@ -1292,6 +1386,23 @@ button {
 
   .resume-icon-btn {
     width: 100%;
+  }
+
+  .resume-copy-icon-btn {
+    width: 2.45rem;
+  }
+
+  .resume-cover-subject > div {
+    align-items: flex-start;
+  }
+
+  .resume-cover-model-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .resume-cover-model-btn {
+    justify-content: flex-start;
   }
 
   .resume-zoom-btn {

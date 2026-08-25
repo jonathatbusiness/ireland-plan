@@ -15,15 +15,27 @@ export function cleanLines(value) {
 }
 
 export function formatMonth(value) {
-  if (!value) {
+  const clean = normalizeWhitespace(value);
+
+  if (!clean || /^(undefined|null)$/i.test(clean)) {
     return "";
   }
 
-  const [year, month] = value.split("-");
+  const [year, month] = clean.split("-");
   const index = Number(month) - 1;
 
-  if (!year || index < 0 || index > 11) {
-    return normalizeWhitespace(value);
+  if (!year || !month || Number.isNaN(index) || index < 0 || index > 11) {
+    const textMatch = clean.match(/^([A-Za-z]{3,9})\.?,?\s+(\d{4})$/);
+
+    if (textMatch) {
+      const monthIndex = MONTH_INDEX[textMatch[1].slice(0, 3).toLowerCase()];
+
+      if (monthIndex) {
+        return `${MONTHS[monthIndex - 1]} ${textMatch[2]}`;
+      }
+    }
+
+    return clean;
   }
 
   return `${MONTHS[index]} ${year}`;
@@ -39,7 +51,7 @@ export function formatDateRange(startDate, endDate, current = false) {
 function dateSortValue(value) {
   const clean = normalizeWhitespace(value);
 
-  if (!clean) {
+  if (!clean || /^(undefined|null)$/i.test(clean)) {
     return "";
   }
 
@@ -69,7 +81,7 @@ function dateSortValue(value) {
 }
 
 export function sortReverseChronological(items = []) {
-  return [...items].sort((a, b) => {
+  return [...(Array.isArray(items) ? items : [])].filter(Boolean).sort((a, b) => {
     const aDate = a.current ? "9999-12" : dateSortValue(a.endDate || a.startDate);
     const bDate = b.current ? "9999-12" : dateSortValue(b.endDate || b.startDate);
     return bDate.localeCompare(aDate);

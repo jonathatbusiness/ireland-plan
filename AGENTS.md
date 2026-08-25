@@ -16,6 +16,9 @@ This project must be handled with strong attention to token usage and unnecessar
 - Do not restate the user's request unless necessary to resolve ambiguity.
 - Do not generate speculative alternatives unless they are relevant to the requested task.
 - Make the smallest coherent change that fully satisfies the request.
+- Do not read files in `docs/` or other documentation directories unless the current task explicitly references them or their contents are strictly necessary to complete the task.
+- Do not proactively inspect Markdown specification, planning, historical, transcript, or reference files merely to gather additional context.
+- When documentation is required, read only the specific file and relevant section needed for the task.
 
 ### Searches
 

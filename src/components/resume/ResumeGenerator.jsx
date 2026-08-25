@@ -74,6 +74,7 @@ const steps = [
 const stepNotes = {
   3: "Pode escrever em português ou inglês. O gerador não traduz automaticamente; use o prompt para pedir uma versão em inglês.",
   4: "Coloque até 10 habilidades, uma por linha.",
+  8: "Coloque apenas informações que ajudem a candidatura, uma por linha.",
 };
 
 function Field({ label, children, help, error }) {
@@ -101,7 +102,8 @@ export default function ResumeGenerator() {
   const [step, setStep] = useState(() => Math.min(loadResumeStep(1), TOTAL_STEPS));
   const [data, setData] = useState(() => {
     const loaded = loadResumeDraft(defaultData);
-    return { ...loaded, coverLetterModel: loaded.coverLetterModel || defaultCoverLetterModel(loaded.applicationType) };
+    const storedModel = loaded.coverLetterModel === "direct" ? "standard" : loaded.coverLetterModel;
+    return { ...loaded, coverLetterModel: storedModel || defaultCoverLetterModel(loaded.applicationType) };
   });
   const [promptKey, setPromptKey] = useState("");
 
@@ -348,7 +350,19 @@ export default function ResumeGenerator() {
           ) : null}
 
           {step === 7 ? <ListEditor label="Certificação ou treinamento" items={data.certifications} onChange={(items) => patch({ certifications: items })} placeholder="Ex.: Manual Handling" /> : null}
-          {step === 8 ? <ListEditor label="Informação adicional" items={data.additional} onChange={(items) => patch({ additional: items })} placeholder="Ex.: Full-time availability" /> : null}
+          {step === 8 ? (
+            <div className="resume-stack">
+              <div className="resume-field">
+                <textarea
+                  aria-label="Informações adicionais"
+                  value={(data.additional || []).join("\n")}
+                  onChange={(event) => patch({ additional: event.target.value.split(/\r?\n/) })}
+                  placeholder="Ex.: Full-time availability, including weekends and early shifts&#10;English intermediate&#10;References available on request"
+                  rows={7}
+                />
+              </div>
+            </div>
+          ) : null}
 
           {step === 9 ? (
             <div className="resume-stack">
@@ -356,24 +370,32 @@ export default function ResumeGenerator() {
                 <p className="resume-warning">Seu CV pode ficar longo para uma candidatura comum na Irlanda. Revise informações antigas ou pouco relacionadas antes de salvar.</p>
               ) : null}
               <ResumePreview title="CV" html={resumeHtml} buttonLabel="Salvar CV em PDF" />
-              <ResumePreview title="Cover Letter" html={coverLetterHtml} buttonLabel="Salvar Cover Letter em PDF">
+              <ResumePreview
+                title="Cover Letter"
+                description={coverLetterModels.find((model) => model.id === data.coverLetterModel)?.description}
+                html={coverLetterHtml}
+                buttonLabel="Salvar Cover Letter em PDF"
+                headerAction={<CopyButton text={coverLetterText} iconOnly title="Copiar texto da cover letter">Copiar texto da cover letter</CopyButton>}
+              >
                 <div className="resume-cover-actions">
-                  <fieldset className="resume-choice-grid">
-                    <legend>Modelo da Cover Letter</legend>
-                    {coverLetterModels.map((model) => (
-                      <label key={model.id} className="resume-choice">
-                        <input type="radio" name="coverLetterModel" checked={data.coverLetterModel === model.id} onChange={() => patch({ coverLetterModel: model.id })} />
-                        <span>{model.label}</span>
-                        <small>{model.description}</small>
-                      </label>
-                    ))}
+                  <fieldset className="resume-cover-models">
+                    <legend>Escolha um modelo.</legend>
+                    <div className="resume-cover-model-buttons">
+                      {coverLetterModels.map((model, index) => (
+                        <label key={model.id} className={`resume-cover-model-btn ${data.coverLetterModel === model.id ? "is-selected" : ""}`}>
+                          <input type="radio" name="coverLetterModel" checked={data.coverLetterModel === model.id} onChange={() => patch({ coverLetterModel: model.id })} />
+                          <span>{index + 1}. {model.label}</span>
+                        </label>
+                      ))}
+                    </div>
                   </fieldset>
                   <div className="resume-cover-subject">
                     <strong>Assunto sugerido</strong>
-                    <span>{coverLetterSubject}</span>
+                    <div>
+                      <span>{coverLetterSubject}</span>
+                      <CopyButton text={coverLetterSubject} iconOnly title="Copiar assunto">Copiar assunto</CopyButton>
+                    </div>
                   </div>
-                  <CopyButton text={coverLetterSubject}>Copiar assunto</CopyButton>
-                  <CopyButton text={coverLetterText}>Copiar texto</CopyButton>
                 </div>
               </ResumePreview>
             </div>
