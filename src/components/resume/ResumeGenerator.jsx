@@ -71,6 +71,11 @@ const steps = [
   "CV + Cover Letter",
 ];
 
+const stepNotes = {
+  3: "Pode escrever em português ou inglês. O gerador não traduz automaticamente; use o prompt para pedir uma versão em inglês.",
+  4: "Coloque até 10 habilidades, uma por linha.",
+};
+
 function Field({ label, children, help, error }) {
   return (
     <label className="resume-field">
@@ -114,6 +119,7 @@ export default function ResumeGenerator() {
   const coverLetterHtml = useMemo(() => buildCoverLetterHTML(data, data.coverLetterModel), [data]);
   const coverLetterSubject = useMemo(() => buildCoverLetterSubject(data), [data]);
   const progress = Math.round((step / TOTAL_STEPS) * 100);
+  const stepNote = stepNotes[step];
 
   function patch(next) {
     setData((current) => ({ ...current, ...next }));
@@ -189,6 +195,7 @@ export default function ResumeGenerator() {
               <div style={{ width: `${progress}%` }} />
             </div>
             <p>{step}. {steps[step - 1]}</p>
+            {stepNote ? <small>{stepNote}</small> : null}
           </div>
 
           <header className="resume-step-header">
@@ -196,6 +203,7 @@ export default function ResumeGenerator() {
               {steps[step - 1]}
               <SectionHelp title={steps[step - 1]}>{helpText}</SectionHelp>
             </h2>
+            {stepNote ? <p className="resume-step-note">{stepNote}</p> : null}
           </header>
 
           <div key={step} className="resume-step-content">
@@ -282,9 +290,9 @@ export default function ResumeGenerator() {
 
           {step === 3 ? (
             <div className="resume-stack">
-              <Field label="Resumo profissional" help="Pode escrever em português ou inglês. O gerador não traduz automaticamente; use o prompt para pedir uma versão em inglês.">
-                <textarea value={data.profile} onChange={(event) => patch({ profile: event.target.value })} rows={7} />
-              </Field>
+              <div className="resume-field">
+                <textarea aria-label="Resumo profissional" value={data.profile} onChange={(event) => patch({ profile: event.target.value })} rows={7} />
+              </div>
               <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setPromptKey(promptKey === "profile" ? "" : "profile")}>
                 Criar prompt para IA
               </button>
@@ -293,12 +301,17 @@ export default function ResumeGenerator() {
           ) : null}
 
           {step === 4 ? (
-            <ListEditor
-              label="Habilidade"
-              items={data.skills}
-              onChange={(items) => patch({ skills: items })}
-              placeholder={data.applicationType === "professional" ? "Ex.: Figma" : "Ex.: Customer Service"}
-            />
+            <div className="resume-stack">
+              <div className="resume-field">
+                <textarea
+                  aria-label="Principais habilidades"
+                  value={(data.skills || []).join("\n")}
+                  onChange={(event) => patch({ skills: event.target.value.split(/\r?\n/).slice(0, 10) })}
+                  placeholder={data.applicationType === "professional" ? "Ex.: Figma\nStakeholder Management\nProject Coordination" : "Ex.: Customer Service\nTeamwork\nTime Management"}
+                  rows={8}
+                />
+              </div>
+            </div>
           ) : null}
 
           {step === 5 ? (
@@ -385,22 +398,13 @@ export default function ResumeGenerator() {
   );
 }
 
-function ListEditor({ label, items, onChange, placeholder, multiline = false }) {
+function ListEditor({ label, items, onChange, placeholder }) {
   return (
     <div className="resume-stack">
       {items.map((item, index) => (
         <div className="resume-row" key={index}>
           <Field label={`${label} ${index + 1}`}>
-            {multiline ? (
-              <textarea
-                value={item}
-                onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))}
-                placeholder={placeholder}
-                rows={4}
-              />
-            ) : (
-              <input value={item} onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))} placeholder={placeholder} />
-            )}
+            <input value={item} onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))} placeholder={placeholder} />
           </Field>
           <button type="button" className="resume-icon-btn" onClick={() => onChange(items.filter((_, i) => i !== index))} aria-label={`Remover ${label}`}>
             <FiTrash2 aria-hidden="true" />
@@ -448,7 +452,14 @@ function ExperienceEditor({ item, applicationType, onChange, onRemove, promptOpe
           <input value={item.companyContext} onChange={(event) => patch({ companyContext: event.target.value })} placeholder="Ex.: Global IT services and consulting company." />
         </Field>
       ) : null}
-      <ListEditor label="Responsabilidade ou conquista" items={item.bullets || [""]} onChange={(bullets) => patch({ bullets })} placeholder="Escreva em inglês ou use o prompt" multiline />
+      <Field label="Responsabilidades e conquistas">
+        <textarea
+          value={(item.bullets || []).join("\n")}
+          onChange={(event) => patch({ bullets: [event.target.value] })}
+          placeholder="Cole ou escreva aqui todas as responsabilidades, conquistas e observações desta experiência. Pode escrever em português ou inglês e usar o prompt depois."
+          rows={7}
+        />
+      </Field>
       <div className="flex flex-wrap gap-3">
         <button type="button" className="resume-btn resume-btn-secondary" onClick={onPrompt}>Criar prompt para IA</button>
         <button type="button" className="resume-btn resume-btn-danger" onClick={onRemove}><FiTrash2 aria-hidden="true" /> Remover experiência</button>
