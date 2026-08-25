@@ -667,6 +667,38 @@ button {
   transform: translateX(3px);
 }
 
+.resume-mobile-progress {
+  display: none;
+}
+
+.resume-mobile-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: var(--green-900);
+}
+
+.resume-mobile-progress-track {
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--stone);
+}
+
+.resume-mobile-progress-track div {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--orange);
+}
+
+.resume-mobile-progress p {
+  font-weight: 900;
+  color: var(--green-900);
+}
+
 .resume-step-header h2 {
   display: flex;
   align-items: center;
@@ -933,6 +965,10 @@ button {
 .resume-preview,
 .resume-article-cta {
   padding: 1rem;
+}
+
+.resume-nested-card > .resume-btn {
+  margin-top: 0.85rem;
 }
 
 .resume-prompt-panel p,
@@ -1277,6 +1313,26 @@ button {
   .sidebar-shell {
     border-left: 0;
     padding-left: 0;
+  }
+
+  .resume-sidebar {
+    display: none;
+  }
+
+  .resume-mobile-progress {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--stone);
+    padding-bottom: 1rem;
+  }
+
+  .resume-step-header {
+    display: none;
+  }
+
+  .resume-nav {
+    gap: 0.9rem;
   }
 }
 

@@ -113,6 +113,7 @@ export default function ResumeGenerator() {
   const coverLetterText = useMemo(() => buildCoverLetterText(data, data.coverLetterModel), [data]);
   const coverLetterHtml = useMemo(() => buildCoverLetterHTML(data, data.coverLetterModel), [data]);
   const coverLetterSubject = useMemo(() => buildCoverLetterSubject(data), [data]);
+  const progress = Math.round((step / TOTAL_STEPS) * 100);
 
   function patch(next) {
     setData((current) => ({ ...current, ...next }));
@@ -179,6 +180,17 @@ export default function ResumeGenerator() {
         </aside>
 
         <div className="resume-card">
+          <div className="resume-mobile-progress" aria-label={`Etapa ${step} de ${TOTAL_STEPS}`}>
+            <div className="resume-mobile-progress-meta">
+              <span>Medidor de conclusão</span>
+              <span>{progress}% concluído</span>
+            </div>
+            <div className="resume-mobile-progress-track">
+              <div style={{ width: `${progress}%` }} />
+            </div>
+            <p>{step}. {steps[step - 1]}</p>
+          </div>
+
           <header className="resume-step-header">
             <h2>
               {steps[step - 1]}
@@ -373,13 +385,22 @@ export default function ResumeGenerator() {
   );
 }
 
-function ListEditor({ label, items, onChange, placeholder }) {
+function ListEditor({ label, items, onChange, placeholder, multiline = false }) {
   return (
     <div className="resume-stack">
       {items.map((item, index) => (
         <div className="resume-row" key={index}>
           <Field label={`${label} ${index + 1}`}>
-            <input value={item} onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))} placeholder={placeholder} />
+            {multiline ? (
+              <textarea
+                value={item}
+                onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))}
+                placeholder={placeholder}
+                rows={4}
+              />
+            ) : (
+              <input value={item} onChange={(event) => onChange(items.map((value, i) => (i === index ? event.target.value : value)))} placeholder={placeholder} />
+            )}
           </Field>
           <button type="button" className="resume-icon-btn" onClick={() => onChange(items.filter((_, i) => i !== index))} aria-label={`Remover ${label}`}>
             <FiTrash2 aria-hidden="true" />
@@ -412,10 +433,10 @@ function ExperienceEditor({ item, applicationType, onChange, onRemove, promptOpe
       </Field>
       <div className="resume-three-cols">
         <Field label="Data inicial">
-          <input type="month" value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} />
+          <input value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} placeholder="Ex.: Jan 2025" />
         </Field>
         <Field label="Data final">
-          <input type="month" value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} disabled={item.current} />
+          <input value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} placeholder="Ex.: Dec 2025" disabled={item.current} />
         </Field>
         <label className="resume-check">
           <input type="checkbox" checked={item.current} onChange={(event) => patch({ current: event.target.checked, endDate: event.target.checked ? "" : item.endDate })} />
@@ -427,7 +448,7 @@ function ExperienceEditor({ item, applicationType, onChange, onRemove, promptOpe
           <input value={item.companyContext} onChange={(event) => patch({ companyContext: event.target.value })} placeholder="Ex.: Global IT services and consulting company." />
         </Field>
       ) : null}
-      <ListEditor label="Responsabilidade ou conquista" items={item.bullets || [""]} onChange={(bullets) => patch({ bullets })} placeholder="Escreva em inglês ou use o prompt" />
+      <ListEditor label="Responsabilidade ou conquista" items={item.bullets || [""]} onChange={(bullets) => patch({ bullets })} placeholder="Escreva em inglês ou use o prompt" multiline />
       <div className="flex flex-wrap gap-3">
         <button type="button" className="resume-btn resume-btn-secondary" onClick={onPrompt}>Criar prompt para IA</button>
         <button type="button" className="resume-btn resume-btn-danger" onClick={onRemove}><FiTrash2 aria-hidden="true" /> Remover experiência</button>
@@ -455,10 +476,10 @@ function EducationEditor({ item, onChange, onRemove }) {
       </Field>
       <div className="resume-three-cols">
         <Field label="Data inicial">
-          <input type="month" value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} />
+          <input value={item.startDate} onChange={(event) => patch({ startDate: event.target.value })} placeholder="Ex.: Sep 2022" />
         </Field>
         <Field label="Data final">
-          <input type="month" value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} disabled={item.current} />
+          <input value={item.endDate} onChange={(event) => patch({ endDate: event.target.value })} placeholder="Ex.: Jun 2024" disabled={item.current} />
         </Field>
         <label className="resume-check">
           <input type="checkbox" checked={item.current} onChange={(event) => patch({ current: event.target.checked, endDate: event.target.checked ? "" : item.endDate })} />
