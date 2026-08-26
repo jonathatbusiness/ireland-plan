@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ResumeGenerator from "@/components/resume/ResumeGenerator";
 import { absoluteUrl, siteConfig } from "@/config/site";
 
@@ -78,7 +79,14 @@ export default function CriarCurriculoPage() {
             adaptado ao mercado irlandês, seja para vagas de entrada como Barista, Cleaner
             e Retail Assistant ou para funções profissionais. Seus dados ficam no navegador:
             o Plano Irlanda não envia seu currículo, descrição da vaga ou dados pessoais
-            para uma IA.
+            para uma IA. Antes de preencher, vale ler o guia completo sobre{" "}
+            <Link
+              href="/artigos/como-fazer-curriculo-irlanda?utm_source=criar_curriculo&utm_medium=internal_link&utm_campaign=curriculo_irlanda"
+              className="font-bold text-[color:var(--orange)] hover:underline"
+            >
+              como fazer um currículo para a Irlanda
+            </Link>
+            .
           </p>
         </div>
         <ResumeGenerator />
