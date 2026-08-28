@@ -9,6 +9,19 @@ const description =
 export const metadata = {
   title,
   description,
+  keywords: [
+    "currículo Irlanda",
+    "CV Irlanda",
+    "currículo em inglês",
+    "modelo de currículo Irlanda",
+    "cover letter Irlanda",
+    "trabalhar na Irlanda",
+    "gerador de currículo",
+  ],
+  authors: [{ name: siteConfig.author }],
+  creator: siteConfig.author,
+  publisher: siteConfig.name,
+  category: "career",
   alternates: {
     canonical: absoluteUrl("/criar-curriculo"),
   },
@@ -29,21 +42,111 @@ export const metadata = {
 };
 
 export default function CriarCurriculoPage() {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "Gerador de CV e Cover Letter para a Irlanda",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    inLanguage: "pt-BR",
-    url: absoluteUrl("/criar-curriculo"),
-    description,
-    provider: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: siteConfig.url,
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: "Gerador de CV e Cover Letter para a Irlanda",
+      alternateName: "Gerador de currículo para Irlanda",
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web",
+      inLanguage: "pt-BR",
+      url: absoluteUrl("/criar-curriculo"),
+      description,
+      isAccessibleForFree: true,
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "EUR",
+      },
+      featureList: [
+        "Currículo em inglês para vagas na Irlanda",
+        "Cover Letter em inglês",
+        "Prompts para adaptar o texto com IA",
+        "Pré-visualização em formato A4",
+        "Exportação para PDF pelo navegador",
+      ],
+      audience: {
+        "@type": "Audience",
+        audienceType: "Brasileiros planejando trabalhar na Irlanda",
+      },
+      about: [
+        {
+          "@type": "Thing",
+          name: "Currículo para Irlanda",
+        },
+        {
+          "@type": "Thing",
+          name: "Cover Letter",
+        },
+        {
+          "@type": "Thing",
+          name: "Trabalho na Irlanda",
+        },
+      ],
+      creator: {
+        "@type": "Person",
+        name: siteConfig.author,
+      },
+      provider: {
+        "@type": "Organization",
+        name: siteConfig.name,
+        url: siteConfig.url,
+      },
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": absoluteUrl("/criar-curriculo"),
+      },
     },
-  };
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Início",
+          item: absoluteUrl("/"),
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Criar currículo",
+          item: absoluteUrl("/criar-curriculo"),
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "O gerador envia meus dados para alguma IA?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Não. O currículo, a descrição da vaga e os dados pessoais ficam no navegador. A ferramenta apenas cria prompts para você copiar quando quiser usar uma IA externa.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Posso usar o currículo para vagas operacionais e profissionais?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sim. O gerador adapta campos, exemplos e prompts para vagas de entrada, como Barista e Cleaner, ou para funções profissionais e especializadas.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "O currículo pode ser salvo em PDF?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Sim. A pré-visualização em A4 usa a impressão do navegador para salvar o CV e a Cover Letter em PDF.",
+          },
+        },
+      ],
+    },
+  ];
 
   return (
     <div className="resume-page">

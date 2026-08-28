@@ -2,11 +2,12 @@
 
 import { useCallback, useLayoutEffect, useEffect, useRef, useState } from "react";
 import { FiMaximize2, FiMinus, FiPlus, FiPrinter } from "react-icons/fi";
+import { trackEvent } from "@/lib/analytics";
 
 const A4_WIDTH = 794;
 const A4_HEIGHT = 1123;
 
-export default function ResumePreview({ title, description, html, buttonLabel, headerAction, children }) {
+export default function ResumePreview({ title, description, html, buttonLabel, headerAction, children, analyticsDocument }) {
   const frameRef = useRef(null);
   const stageRef = useRef(null);
   const [scale, setScale] = useState(0.5);
@@ -49,6 +50,12 @@ export default function ResumePreview({ title, description, html, buttonLabel, h
   }, [fitZoom]);
 
   function printFrame() {
+    if (analyticsDocument) {
+      trackEvent("resume_document_save", {
+        event_category: "resume_generator",
+        document_type: analyticsDocument,
+      });
+    }
     frameRef.current?.contentWindow?.focus();
     frameRef.current?.contentWindow?.print();
   }

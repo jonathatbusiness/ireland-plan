@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import { FiCheck, FiCopy } from "react-icons/fi";
+import { trackEvent } from "@/lib/analytics";
 
-export default function CopyButton({ text, children = "Copiar", className = "", iconOnly = false, title }) {
+export default function CopyButton({ text, children = "Copiar", className = "", iconOnly = false, title, analyticsEvent, analyticsParams }) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -13,6 +14,9 @@ export default function CopyButton({ text, children = "Copiar", className = "", 
 
     await navigator.clipboard.writeText(text);
     setCopied(true);
+    if (analyticsEvent) {
+      trackEvent(analyticsEvent, analyticsParams);
+    }
     window.setTimeout(() => setCopied(false), 1800);
   }
 

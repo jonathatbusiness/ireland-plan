@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FiArrowLeft, FiArrowRight, FiPlus, FiTrash2 } from "react-icons/fi";
 import CopyButton from "./CopyButton";
 import ResumePreview from "./ResumePreview";
 import SectionHelp from "./SectionHelp";
 import WizardProgress from "./WizardProgress";
+import { trackEvent } from "@/lib/analytics";
 import { buildCoverLetterHTML, buildCoverLetterSubject, buildCoverLetterText } from "@/lib/resume/coverLetterTemplate";
 import { coverLetterModels, defaultCoverLetterModel } from "@/lib/resume/coverLetterModels";
 import { makeId } from "@/lib/resume/resumeFormatting";
@@ -90,7 +91,13 @@ function PromptPanel({ prompt }) {
     <div className="resume-prompt-panel">
       <p>Cole este prompt na sua IA de preferência. O Plano Irlanda não envia seus dados para nenhuma IA.</p>
       <textarea readOnly value={prompt} rows={10} aria-label="Prompt para IA" />
-      <CopyButton text={prompt}>Copiar prompt</CopyButton>
+      <CopyButton
+        text={prompt}
+        analyticsEvent="resume_prompt_copy"
+        analyticsParams={{ event_category: "resume_generator" }}
+      >
+        Copiar prompt
+      </CopyButton>
     </div>
   );
 }
@@ -104,13 +111,32 @@ export default function ResumeGenerator() {
     return { ...cleaned, coverLetterModel: storedModel || defaultCoverLetterModel(loaded.applicationType) };
   });
   const [promptKey, setPromptKey] = useState("");
+  const completedTracked = useRef(false);
 
   useEffect(() => {
     saveResumeDraft(data);
   }, [data]);
 
   useEffect(() => {
+    trackEvent("resume_generator_view", {
+      event_category: "resume_generator",
+    });
+  }, []);
+
+  useEffect(() => {
     saveResumeStep(step);
+    trackEvent("resume_step_view", {
+      event_category: "resume_generator",
+      step,
+      step_name: steps[step - 1],
+    });
+
+    if (step === TOTAL_STEPS && !completedTracked.current) {
+      completedTracked.current = true;
+      trackEvent("resume_generator_complete", {
+        event_category: "resume_generator",
+      });
+    }
   }, [step]);
 
   const helpText = sectionHelp[["application", "personal", "profile", "experience", "education", "certifications", "additional", "review"][step - 1]][data.applicationType];
@@ -151,7 +177,15 @@ export default function ResumeGenerator() {
 
   function next() {
     if (canAdvance()) {
-      setStep((value) => Math.min(value + 1, TOTAL_STEPS));
+      setStep((value) => {
+        const nextStep = Math.min(value + 1, TOTAL_STEPS);
+        trackEvent(value === 1 ? "resume_generator_start" : "resume_step_next", {
+          event_category: "resume_generator",
+          from_step: value,
+          to_step: nextStep,
+        });
+        return nextStep;
+      });
       setPromptKey("");
     }
   }
@@ -162,7 +196,36 @@ export default function ResumeGenerator() {
       setData(defaultData);
       setStep(1);
       setPromptKey("");
+      completedTracked.current = false;
+      trackEvent("resume_generator_reset", {
+        event_category: "resume_generator",
+      });
     }
+  }
+
+  function goToStep(nextStep) {
+    setStep((currentStep) => {
+      trackEvent("resume_step_select", {
+        event_category: "resume_generator",
+        from_step: currentStep,
+        to_step: nextStep,
+      });
+      return nextStep;
+    });
+    setPromptKey("");
+  }
+
+  function openPrompt(nextKey, promptType) {
+    setPromptKey((currentKey) => {
+      const isOpening = currentKey !== nextKey;
+      if (isOpening) {
+        trackEvent("resume_prompt_open", {
+          event_category: "resume_generator",
+          prompt_type: promptType,
+        });
+      }
+      return isOpening ? nextKey : "";
+    });
   }
 
   return (
@@ -173,7 +236,7 @@ export default function ResumeGenerator() {
           <ol className="resume-step-list">
             {steps.map((item, index) => (
               <li key={item} className={index + 1 === step ? "is-active" : ""}>
-                <button type="button" onClick={() => setStep(index + 1)}>
+                <button type="button" onClick={() => goToStep(index + 1)}>
                   {index + 1}. {item}
                 </button>
               </li>
@@ -221,6 +284,10 @@ export default function ResumeGenerator() {
                       name="applicationType"
                       checked={data.applicationType === value}
                       onChange={() => {
+                        trackEvent("resume_application_type_select", {
+                          event_category: "resume_generator",
+                          application_type: value,
+                        });
                         setData((current) => ({
                           ...current,
                           applicationType: value,
@@ -293,7 +360,7 @@ export default function ResumeGenerator() {
               <div className="resume-field">
                 <textarea aria-label="Resumo profissional" value={data.profile} onChange={(event) => patch({ profile: event.target.value })} rows={7} />
               </div>
-              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setPromptKey(promptKey === "profile" ? "" : "profile")}>
+              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => openPrompt("profile", "profile")}>
                 Criar prompt para IA
               </button>
               {promptKey === "profile" ? <PromptPanel prompt={buildProfilePrompt(data)} /> : null}
@@ -308,13 +375,27 @@ export default function ResumeGenerator() {
                   item={item}
                   applicationType={data.applicationType}
                   onChange={(nextItem) => updateArray("experiences", index, nextItem)}
-                  onRemove={() => removeArray("experiences", index)}
+                  onRemove={() => {
+                    trackEvent("resume_experience_remove", {
+                      event_category: "resume_generator",
+                    });
+                    removeArray("experiences", index);
+                  }}
                   promptOpen={promptKey === item.id}
-                  onPrompt={() => setPromptKey(promptKey === item.id ? "" : item.id)}
+                  onPrompt={() => openPrompt(item.id, "experience")}
                   prompt={buildExperiencePrompt(data, item)}
                 />
               ))}
-              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => patch({ experiences: [...data.experiences, emptyExperience()] })}>
+              <button
+                type="button"
+                className="resume-btn resume-btn-secondary"
+                onClick={() => {
+                  trackEvent("resume_experience_add", {
+                    event_category: "resume_generator",
+                  });
+                  patch({ experiences: [...data.experiences, emptyExperience()] });
+                }}
+              >
                 <FiPlus aria-hidden="true" />
                 Adicionar experiência
               </button>
@@ -324,9 +405,28 @@ export default function ResumeGenerator() {
           {step === 5 ? (
             <div className="resume-stack">
               {data.education.map((item, index) => (
-                <EducationEditor key={item.id} item={item} onChange={(nextItem) => updateArray("education", index, nextItem)} onRemove={() => removeArray("education", index)} />
+                <EducationEditor
+                  key={item.id}
+                  item={item}
+                  onChange={(nextItem) => updateArray("education", index, nextItem)}
+                  onRemove={() => {
+                    trackEvent("resume_education_remove", {
+                      event_category: "resume_generator",
+                    });
+                    removeArray("education", index);
+                  }}
+                />
               ))}
-              <button type="button" className="resume-btn resume-btn-secondary" onClick={() => patch({ education: [...data.education, emptyEducation()] })}>
+              <button
+                type="button"
+                className="resume-btn resume-btn-secondary"
+                onClick={() => {
+                  trackEvent("resume_education_add", {
+                    event_category: "resume_generator",
+                  });
+                  patch({ education: [...data.education, emptyEducation()] });
+                }}
+              >
                 <FiPlus aria-hidden="true" />
                 Adicionar formação
               </button>
@@ -353,13 +453,24 @@ export default function ResumeGenerator() {
               {data.experiences.length > 4 || data.certifications.length > 6 ? (
                 <p className="resume-warning">Seu CV pode ficar longo para uma candidatura comum na Irlanda. Revise informações antigas ou pouco relacionadas antes de salvar.</p>
               ) : null}
-              <ResumePreview title="CV" html={resumeHtml} buttonLabel="Salvar CV em PDF" />
+              <ResumePreview title="CV" html={resumeHtml} buttonLabel="Salvar CV em PDF" analyticsDocument="cv" />
               <ResumePreview
                 title="Cover Letter"
                 description={coverLetterModels.find((model) => model.id === data.coverLetterModel)?.description}
                 html={coverLetterHtml}
                 buttonLabel="Salvar Cover Letter em PDF"
-                headerAction={<CopyButton text={coverLetterText} iconOnly title="Copiar texto da cover letter">Copiar texto da cover letter</CopyButton>}
+                analyticsDocument="cover_letter"
+                headerAction={
+                  <CopyButton
+                    text={coverLetterText}
+                    iconOnly
+                    title="Copiar texto da cover letter"
+                    analyticsEvent="resume_cover_letter_copy"
+                    analyticsParams={{ event_category: "resume_generator" }}
+                  >
+                    Copiar texto da cover letter
+                  </CopyButton>
+                }
               >
                 <div className="resume-cover-actions">
                   <fieldset className="resume-cover-models">
@@ -367,7 +478,18 @@ export default function ResumeGenerator() {
                     <div className="resume-cover-model-buttons">
                       {coverLetterModels.map((model, index) => (
                         <label key={model.id} className={`resume-cover-model-btn ${data.coverLetterModel === model.id ? "is-selected" : ""}`}>
-                          <input type="radio" name="coverLetterModel" checked={data.coverLetterModel === model.id} onChange={() => patch({ coverLetterModel: model.id })} />
+                          <input
+                            type="radio"
+                            name="coverLetterModel"
+                            checked={data.coverLetterModel === model.id}
+                            onChange={() => {
+                              trackEvent("resume_cover_letter_model_select", {
+                                event_category: "resume_generator",
+                                model: model.id,
+                              });
+                              patch({ coverLetterModel: model.id });
+                            }}
+                          />
                           <span>{index + 1}. {model.label}</span>
                         </label>
                       ))}
@@ -377,7 +499,15 @@ export default function ResumeGenerator() {
                     <strong>Assunto sugerido</strong>
                     <div>
                       <span>{coverLetterSubject}</span>
-                      <CopyButton text={coverLetterSubject} iconOnly title="Copiar assunto">Copiar assunto</CopyButton>
+                      <CopyButton
+                        text={coverLetterSubject}
+                        iconOnly
+                        title="Copiar assunto"
+                        analyticsEvent="resume_cover_letter_subject_copy"
+                        analyticsParams={{ event_category: "resume_generator" }}
+                      >
+                        Copiar assunto
+                      </CopyButton>
                     </div>
                   </div>
                 </div>
@@ -387,7 +517,23 @@ export default function ResumeGenerator() {
           </div>
 
           <footer className="resume-nav">
-            <button type="button" className="resume-btn resume-btn-secondary" onClick={() => setStep((value) => Math.max(value - 1, 1))} disabled={step === 1}>
+            <button
+              type="button"
+              className="resume-btn resume-btn-secondary"
+              onClick={() => {
+                setStep((value) => {
+                  const previousStep = Math.max(value - 1, 1);
+                  trackEvent("resume_step_previous", {
+                    event_category: "resume_generator",
+                    from_step: value,
+                    to_step: previousStep,
+                  });
+                  return previousStep;
+                });
+                setPromptKey("");
+              }}
+              disabled={step === 1}
+            >
               <FiArrowLeft aria-hidden="true" />
               Voltar
             </button>
