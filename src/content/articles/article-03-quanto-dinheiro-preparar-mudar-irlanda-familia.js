@@ -231,6 +231,7 @@ const article = {
           { href: "/artigos/5-cidades-irlanda-familia-cidadao-europeu", label: "As 5 cidades da Irlanda que mais fazem sentido para uma família nesse perfil" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Veja a sequência completa da mudança para a Irlanda" }]} />
     </>
   ),
 };

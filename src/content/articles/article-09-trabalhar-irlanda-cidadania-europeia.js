@@ -155,6 +155,7 @@ const article = {
           { href: "/artigos/ir-todos-juntos-ou-cidadao-europeu-ir-primeiro", label: "Ir todos juntos ou o cidadão europeu ir primeiro?" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Siga o passo a passo geral da mudança para a Irlanda" }]} />
     </>
   ),
 };

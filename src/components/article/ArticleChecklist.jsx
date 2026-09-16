@@ -31,7 +31,7 @@ function ChecklistItems({ items = [] }) {
             type="button"
             aria-pressed={checked}
             onClick={() => toggle(item)}
-            className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-[4px] border transition-all duration-200 ease-out ${
+            className={`mt-1 flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border transition-all duration-200 ease-out ${
               checked
                 ? "border-[color:var(--orange)] bg-[color:var(--orange)] shadow-[0_4px_10px_rgba(217,120,61,0.22)]"
                 : "border-[color:var(--green-500)] bg-white hover:border-[color:var(--orange)] hover:bg-[#fff7f1]"

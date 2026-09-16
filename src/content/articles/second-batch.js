@@ -13,6 +13,7 @@ import article26 from "./article-26-como-matricular-crianca-escola-irlanda-recem
 import article27 from "./article-27-national-childcare-scheme-como-funciona";
 import article28 from "./article-28-mudar-irlanda-com-pet-documentos-aluguel";
 import article29 from "./article-29-como-fazer-curriculo-irlanda";
+import article30 from "./article-30-mudar-irlanda-cidadania-europeia-passo-a-passo";
 
 export const secondBatchArticles = [
   article15,
@@ -30,4 +31,5 @@ export const secondBatchArticles = [
   article27,
   article28,
   article29,
+  article30,
 ];

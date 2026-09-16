@@ -128,6 +128,7 @@ const article = {
           { href: "/artigos/primeiros-dias-irlanda-o-que-resolver-primeiro", label: "Primeiros dias na Irlanda: o que resolver primeiro" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Consulte o planejamento completo para morar na Irlanda como cidadão europeu" }]} />
     </>
   ),
 };

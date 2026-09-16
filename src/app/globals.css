@@ -499,6 +499,12 @@ button {
   margin-top: 1rem;
 }
 
+.article-body .article-callout-label {
+  margin-top: 0;
+  margin-bottom: 0;
+  line-height: 1.35;
+}
+
 .article-component {
   margin-block: 2rem;
 }

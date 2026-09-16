@@ -14,7 +14,7 @@ const calloutTypes = {
   warning: {
     label: "Atenção",
     icon: FiAlertTriangle,
-    className: "border-[color:var(--orange-soft)] bg-[color:var(--cream-2)]",
+    className: "border-[color:var(--orange-soft)] bg-[#fff7f1]",
   },
   practical: {
     label: "Na prática",
@@ -35,17 +35,15 @@ export default function ArticleCallout({ type = "info", title, children, items =
 
   return (
     <aside className={`article-component rounded-md border p-5 ${config.className}`}>
-      <div className="flex gap-3">
-        <Icon className="mt-1 shrink-0 text-[color:var(--orange)]" size={20} aria-hidden="true" />
-        <div>
-          <p className="text-base font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
+      <div>
+        <div className="flex items-center gap-3">
+          <Icon className="shrink-0 text-[color:var(--orange)]" size={20} aria-hidden="true" />
+          <p className="article-callout-label text-base font-black uppercase tracking-[0.1em] text-[color:var(--muted)]">
             {config.label}
           </p>
-          {title ? (
-            <h2 className="mt-1 font-serif text-xl font-bold leading-tight text-[color:var(--green-900)]">
-              {title}
-            </h2>
-          ) : null}
+        </div>
+        <div className="ml-8">
+          {title ? <h2 className="mt-1 font-serif text-xl font-bold leading-tight text-[color:var(--green-900)]">{title}</h2> : null}
           {children ? <div className="article-nested mt-3">{children}</div> : null}
           {hasItems ? (
             <div className={children ? "mt-5 grid gap-5" : "mt-3 grid gap-5"}>

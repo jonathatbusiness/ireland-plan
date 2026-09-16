@@ -148,6 +148,7 @@ const article = {
           { href: "/artigos/trabalhar-irlanda-cidadania-europeia", label: "Trabalhar na Irlanda com cidadania europeia: o que muda na prática" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Veja como os EU Treaty Rights entram no planejamento completo da mudança" }]} />
     </>
   ),
 };

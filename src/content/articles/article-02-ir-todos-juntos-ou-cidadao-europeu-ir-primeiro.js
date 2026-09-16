@@ -211,6 +211,7 @@ const article = {
           { href: "/artigos/como-conseguir-moradia-irlanda-recem-chegado", label: "Como conseguir moradia na Irlanda sendo recém-chegado" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Consulte o guia completo da mudança para a Irlanda" }]} />
     </>
   ),
 };

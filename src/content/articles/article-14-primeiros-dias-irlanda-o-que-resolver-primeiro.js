@@ -236,6 +236,7 @@ const article = {
           { href: "/artigos/pps-number-quando-pedir-para-que-serve", label: "PPS Number: quando pedir, para que serve e o que o recém-chegado precisa saber" },
         ]}
       />
+      <ArticleLink type="internal" items={[{ href: "/artigos/mudar-irlanda-cidadania-europeia-passo-a-passo", label: "Entenda onde os primeiros dias se encaixam na mudança completa" }]} />
     </>
   ),
 };
