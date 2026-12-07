@@ -1182,20 +1182,30 @@ button {
   border-radius: 6px;
   background: #e8e5dd;
   padding: 12px;
-  transition: height 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: min-height 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.resume-preview-page {
-  overflow: hidden;
+.pdf-viewer {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  min-width: min-content;
+}
+
+.pdf-viewer-page {
+  overflow: visible;
   background: white;
   box-shadow: 0 10px 24px rgba(23, 63, 53, 0.2);
-  transform-origin: top left;
 }
 
-.resume-preview-frame {
+.pdf-viewer-page canvas {
   display: block;
-  border: 0;
   background: white;
+}
+
+.pdf-viewer-status {
+  padding: 2rem;
+  color: var(--muted);
 }
 
 .resume-nav {
