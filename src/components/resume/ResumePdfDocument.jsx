@@ -7,10 +7,10 @@ Font.registerHyphenationCallback((word) => [word]);
 
 const styles = StyleSheet.create({
   page: { paddingVertical: 51, paddingHorizontal: 45, color: "#1f2933", fontFamily: "Helvetica", fontSize: 10.3, lineHeight: 1.38 },
-  name: { fontFamily: "Helvetica-Bold", fontSize: 22, lineHeight: 1.08 },
-  contact: { flexDirection: "row", flexWrap: "wrap", marginTop: 6, color: "#39434d" },
-  contactItem: { marginRight: 7, color: "#1f2933", textDecoration: "none" },
-  separator: { marginRight: 7, color: "#8a949d" },
+  name: { fontFamily: "Helvetica-Bold", fontSize: 22, lineHeight: 1.08, textAlign: "center" },
+  contact: { marginTop: 6, color: "#39434d", textAlign: "center" },
+  contactItem: { color: "#1f2933" },
+  contactLink: { color: "#1f2933", textDecoration: "underline" },
   section: { marginTop: 10 },
   heading: { fontFamily: "Helvetica-Bold", fontSize: 10.8, lineHeight: 1.22, borderBottomWidth: 1, borderBottomColor: "#c7cdd3", paddingBottom: 3, marginBottom: 5 },
   item: { marginTop: 6 },
@@ -26,8 +26,8 @@ const styles = StyleSheet.create({
 
 function clean(items = []) { return (Array.isArray(items) ? items : [items]).flatMap((item) => String(item || "").split(/\r?\n/)).map((item) => item.trim()).filter((item) => item && item.toLowerCase() !== "undefined" && item.toLowerCase() !== "null"); }
 function SectionHeading({ title }) { return <Text style={styles.heading}>{title.toUpperCase()}</Text>; }
-function safeLink(label, href) { const url = sanitizeUrl(href); return url ? <Link src={url} style={styles.contactItem}>{label}</Link> : <Text style={styles.contactItem}>{label}</Text>; }
-function Contact({ data }) { const personal = data.personal || {}; const parts = [[personal.address, personal.address], [personal.phone, `tel:${personal.phone}`], [personal.email, `mailto:${personal.email}`], ["LinkedIn", personal.linkedin], ["Portfolio", personal.portfolio]].filter(([, href]) => href); return <View style={styles.contact}>{parts.map(([label, href], index) => <View key={`${label}-${index}`} style={{ flexDirection: "row" }}>{index ? <Text style={styles.separator}>|</Text> : null}{safeLink(label, href)}</View>)}</View>; }
+function safeLink(label, href) { const url = sanitizeUrl(href); return url ? <Link src={url} style={styles.contactLink}>{label}</Link> : <Text style={styles.contactItem}>{label}</Text>; }
+function Contact({ data }) { const personal = data.personal || {}; const parts = [[personal.address, personal.address], [personal.phone, `tel:${personal.phone}`], [personal.email, `mailto:${personal.email}`], ["LinkedIn", personal.linkedin], ["Portfolio", personal.portfolio]].filter(([, href]) => href); return <Text style={styles.contact}>{parts.map(([label, href], index) => <Text key={`${label}-${index}`}>{safeLink(label, href)}{index < parts.length - 1 ? "  |  " : ""}</Text>)}</Text>; }
 function BulletItem({ item }) { return <View style={styles.bulletRow}><Text style={styles.bulletMarker}>•</Text><Text style={styles.bulletText} orphans={2} widows={2}>{item}</Text></View>; }
 function BulletList({ items }) { const values = clean(items); return values.length ? <View style={styles.list}>{values.map((item, index) => <BulletItem item={item} key={`${item}-${index}`} />)}</View> : null; }
 function EducationItem({ item }) { return <View style={styles.item}><View style={styles.itemHead}><Text style={styles.itemTitle}>{[item.course, item.institution].filter(Boolean).join(" | ")}</Text>{formatDateRange(item.startDate, item.endDate, item.current) ? <Text style={styles.meta}>{formatDateRange(item.startDate, item.endDate, item.current)}</Text> : null}</View>{item.location ? <Text style={styles.small} orphans={2} widows={2}>{item.location}</Text> : null}</View>; }
