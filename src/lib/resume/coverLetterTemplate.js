@@ -40,7 +40,6 @@ export function buildCoverLetterHTML(data, model) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(buildCoverLetterSubject(data))}</title>
-  <script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
   <style>
     @page { size: A4; margin: 22mm 18mm; }
     * { box-sizing: border-box; }

@@ -7,11 +7,12 @@ import ResumePreview from "./ResumePreview";
 import SectionHelp from "./SectionHelp";
 import WizardProgress from "./WizardProgress";
 import { trackEvent } from "@/lib/analytics";
-import { buildCoverLetterHTML, buildCoverLetterSubject, buildCoverLetterText } from "@/lib/resume/coverLetterTemplate";
+import { buildCoverLetterSubject, buildCoverLetterText } from "@/lib/resume/coverLetterTemplate";
 import { coverLetterModels, defaultCoverLetterModel } from "@/lib/resume/coverLetterModels";
 import { makeId } from "@/lib/resume/resumeFormatting";
 import { buildExperiencePrompt, buildProfilePrompt } from "@/lib/resume/resumePromptBuilder";
-import { buildResumeHTML } from "@/lib/resume/resumeTemplate";
+import ResumePdfDocument from "./ResumePdfDocument";
+import CoverLetterPdfDocument from "./CoverLetterPdfDocument";
 import { TOTAL_STEPS, sectionHelp, workAuthorisationOptions } from "@/lib/resume/resumeRules";
 import { clearResumeDraft, loadResumeDraft, loadResumeStep, saveResumeDraft, saveResumeStep } from "@/lib/resume/resumeStorage";
 
@@ -140,9 +141,7 @@ export default function ResumeGenerator() {
   }, [step]);
 
   const helpText = sectionHelp[["application", "personal", "profile", "experience", "education", "certifications", "additional", "review"][step - 1]][data.applicationType];
-  const resumeHtml = useMemo(() => buildResumeHTML(data), [data]);
   const coverLetterText = useMemo(() => buildCoverLetterText(data, data.coverLetterModel), [data]);
-  const coverLetterHtml = useMemo(() => buildCoverLetterHTML(data, data.coverLetterModel), [data]);
   const coverLetterSubject = useMemo(() => buildCoverLetterSubject(data), [data]);
   const progress = Math.round((step / TOTAL_STEPS) * 100);
   const stepNote = stepNotes[step];
@@ -453,11 +452,13 @@ export default function ResumeGenerator() {
               {data.experiences.length > 4 || data.certifications.length > 6 ? (
                 <p className="resume-warning">Seu CV pode ficar longo para uma candidatura comum na Irlanda. Revise informações antigas ou pouco relacionadas antes de salvar.</p>
               ) : null}
-              <ResumePreview title="CV" html={resumeHtml} buttonLabel="Salvar CV em PDF" analyticsDocument="cv" />
+              <ResumePreview title="CV" document={ResumePdfDocument} documentProps={{ data }} candidateName={data.personal.fullName} buttonLabel="Salvar CV em PDF" analyticsDocument="cv" />
               <ResumePreview
                 title="Cover Letter"
                 description={coverLetterModels.find((model) => model.id === data.coverLetterModel)?.description}
-                html={coverLetterHtml}
+                document={CoverLetterPdfDocument}
+                documentProps={{ text: coverLetterText }}
+                candidateName={data.personal.fullName}
                 buttonLabel="Salvar Cover Letter em PDF"
                 analyticsDocument="cover_letter"
                 headerAction={

@@ -9,7 +9,6 @@ function documentShell(title, body) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
-  <script src="https://unpkg.com/pagedjs/dist/paged.polyfill.js"></script>
   <style>
     @page { size: A4; margin: 18mm 16mm; }
     * { box-sizing: border-box; }
@@ -25,7 +24,10 @@ function documentShell(title, body) {
     .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 2pt 7pt; margin-top: 5.5pt; color: #39434d; line-height: 1.3; }
     .contact-sep { color: #8a949d; }
     .section { margin-top: 9.5pt; }
-    .section, .item { break-inside: avoid; }
+    .section, .item { break-inside: auto; }
+    h2, .item-head { break-after: avoid; }
+    li { break-inside: avoid; }
+    p { orphans: 2; widows: 2; }
     .item { margin-top: 6pt; }
     .item:first-of-type { margin-top: 4.5pt; }
     .item-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12pt; font-weight: 700; }

@@ -1,111 +1,15 @@
 "use client";
-
-import { useCallback, useLayoutEffect, useEffect, useRef, useState } from "react";
-import { FiMaximize2, FiMinus, FiPlus, FiPrinter } from "react-icons/fi";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { FiDownload, FiMaximize2, FiMinus, FiPlus } from "react-icons/fi";
 import { trackEvent } from "@/lib/analytics";
-
-const A4_WIDTH = 794;
-const A4_HEIGHT = 1123;
-
-export default function ResumePreview({ title, description, html, buttonLabel, headerAction, children, analyticsDocument }) {
-  const frameRef = useRef(null);
-  const stageRef = useRef(null);
-  const [scale, setScale] = useState(0.5);
-
-  useEffect(() => {
-    const blob = new Blob([html], { type: "text/html" });
-    const nextUrl = URL.createObjectURL(blob);
-
-    if (frameRef.current) {
-      frameRef.current.src = nextUrl;
-    }
-
-    return () => URL.revokeObjectURL(nextUrl);
-  }, [html]);
-
-  function zoomIn() {
-    setScale((value) => Math.min(value + 0.1, 1.6));
-  }
-
-  function zoomOut() {
-    setScale((value) => Math.max(value - 0.1, 0.35));
-  }
-
-  function getFitScale() {
-    const availableWidth = stageRef.current?.clientWidth || A4_WIDTH;
-    return Math.max(0.28, Math.min(1, (availableWidth - 24) / A4_WIDTH));
-  }
-
-  const fitZoom = useCallback(function fitZoom() {
-    setScale(getFitScale());
-  }, []);
-
-  useLayoutEffect(() => {
-    const frame = window.requestAnimationFrame(fitZoom);
-    window.addEventListener("resize", fitZoom);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      window.removeEventListener("resize", fitZoom);
-    };
-  }, [fitZoom]);
-
-  function printFrame() {
-    if (analyticsDocument) {
-      trackEvent("resume_document_save", {
-        event_category: "resume_generator",
-        document_type: analyticsDocument,
-      });
-    }
-    frameRef.current?.contentWindow?.focus();
-    frameRef.current?.contentWindow?.print();
-  }
-
-  return (
-    <section className="resume-preview">
-      <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-        <div className="resume-preview-heading">
-          <h3 className="font-serif text-xl font-black text-[color:var(--green-900)]">{title}</h3>
-          {description ? <p>{description}</p> : null}
-        </div>
-        <div className="resume-preview-actions">
-          <button type="button" className="resume-zoom-btn" onClick={zoomOut} aria-label={`Diminuir zoom de ${title}`}>
-            <FiMinus aria-hidden="true" />
-          </button>
-          <span className="resume-zoom-value">{Math.round(scale * 100)}%</span>
-          <button type="button" className="resume-zoom-btn" onClick={zoomIn} aria-label={`Aumentar zoom de ${title}`}>
-            <FiPlus aria-hidden="true" />
-          </button>
-          <button type="button" className="resume-zoom-fit" onClick={fitZoom}>
-            <FiMaximize2 aria-hidden="true" />
-            Ajustar
-          </button>
-          <button type="button" className="resume-btn resume-btn-primary" onClick={printFrame}>
-            <FiPrinter aria-hidden="true" />
-            {buttonLabel}
-          </button>
-          {headerAction}
-        </div>
-      </div>
-      {children ? <div className="resume-preview-tools">{children}</div> : null}
-      <div className="resume-preview-stage" ref={stageRef} style={{ height: A4_HEIGHT * scale + 24 }}>
-        <div
-          className="resume-preview-page"
-          style={{
-            width: A4_WIDTH,
-            height: A4_HEIGHT,
-            transform: `scale(${scale})`,
-          }}
-        >
-          <iframe
-            ref={frameRef}
-            title={title}
-            width={A4_WIDTH}
-            height={A4_HEIGHT}
-            className="resume-preview-frame"
-            sandbox="allow-same-origin allow-scripts allow-modals"
-          />
-        </div>
-      </div>
-    </section>
-  );
+const A4_WIDTH = 794; const A4_HEIGHT = 1123;
+function filename(name, type) { const clean = String(name || "Your_Name").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_+|_+$/g, "") || "Your_Name"; return `${clean}_${type === "cover_letter" ? "Cover_Letter" : "CV"}.pdf`; }
+export default function ResumePreview({ title, description, document: PdfDocument, documentProps, candidateName, buttonLabel, headerAction, children, analyticsDocument }) {
+  const frameRef = useRef(null); const stageRef = useRef(null); const urlRef = useRef(null); const [scale, setScale] = useState(.5); const [status, setStatus] = useState("loading"); const [error, setError] = useState("");
+  useEffect(() => { let cancelled = false; import("@react-pdf/renderer").then(({ pdf }) => pdf(<PdfDocument {...documentProps} />).toBlob()).then((blob) => { if (cancelled) return; if (urlRef.current) URL.revokeObjectURL(urlRef.current); urlRef.current = URL.createObjectURL(blob); if (frameRef.current) frameRef.current.src = urlRef.current; setStatus("success"); }).catch(() => { if (!cancelled) { setStatus("error"); setError("Não foi possível gerar este PDF. Tente novamente."); } }); return () => { cancelled = true; }; }, [PdfDocument, documentProps]);
+  useEffect(() => () => { if (urlRef.current) URL.revokeObjectURL(urlRef.current); }, []);
+  const fitZoom = useCallback(() => setScale(Math.max(.28, Math.min(1, ((stageRef.current?.clientWidth || A4_WIDTH) - 24) / A4_WIDTH))), []);
+  useLayoutEffect(() => { const frame = requestAnimationFrame(fitZoom); window.addEventListener("resize", fitZoom); return () => { cancelAnimationFrame(frame); window.removeEventListener("resize", fitZoom); }; }, [fitZoom]);
+  function download() { if (!urlRef.current || status !== "success") return; const link = document.createElement("a"); link.href = urlRef.current; link.download = filename(candidateName, analyticsDocument); document.body.appendChild(link); link.click(); link.remove(); trackEvent("resume_document_save", { event_category: "resume_generator", document_type: analyticsDocument }); }
+  return <section className="resume-preview"><div className="mb-3 flex flex-wrap items-start justify-between gap-3"><div className="resume-preview-heading"><h3 className="font-serif text-xl font-black text-[color:var(--green-900)]">{title}</h3>{description ? <p>{description}</p> : null}</div><div className="resume-preview-actions"><button type="button" className="resume-zoom-btn" onClick={() => setScale((v) => Math.max(v - .1, .35))} aria-label={`Diminuir zoom de ${title}`}><FiMinus /></button><span className="resume-zoom-value">{Math.round(scale * 100)}%</span><button type="button" className="resume-zoom-btn" onClick={() => setScale((v) => Math.min(v + .1, 1.6))} aria-label={`Aumentar zoom de ${title}`}><FiPlus /></button><button type="button" className="resume-zoom-fit" onClick={fitZoom}><FiMaximize2 /> Ajustar</button><button type="button" className="resume-btn resume-btn-primary" onClick={download} disabled={status !== "success"}><FiDownload />{status === "loading" ? "Gerando PDF..." : buttonLabel}</button>{headerAction}</div></div>{children ? <div className="resume-preview-tools">{children}</div> : null}{error ? <p className="resume-error">{error}</p> : null}<div className="resume-preview-stage" ref={stageRef} style={{ minHeight: A4_HEIGHT * scale + 24 }}><div className="resume-preview-page" style={{ width: A4_WIDTH, minHeight: A4_HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}><iframe ref={frameRef} title={title} width={A4_WIDTH} height={A4_HEIGHT} className="resume-preview-frame" /></div></div></section>;
 }

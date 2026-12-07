@@ -64,7 +64,7 @@ export default function CriarCurriculoPage() {
         "Cover Letter em inglês",
         "Prompts para adaptar o texto com IA",
         "Pré-visualização em formato A4",
-        "Exportação para PDF pelo navegador",
+        "Geração local e download direto do PDF",
       ],
       audience: {
         "@type": "Audience",
@@ -141,7 +141,7 @@ export default function CriarCurriculoPage() {
           name: "O currículo pode ser salvo em PDF?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sim. A pré-visualização em A4 usa a impressão do navegador para salvar o CV e a Cover Letter em PDF.",
+            text: "Sim. O CV e a Cover Letter são gerados localmente em PDF e baixados diretamente, sem abrir a janela de impressão do navegador.",
           },
         },
       ],
