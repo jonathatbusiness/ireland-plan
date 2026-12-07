@@ -1,52 +1,57 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+import PdfViewerPage from "./PdfViewerPage";
+
+function isCancellation(error) {
+  return error?.name === "RenderingCancelledException" || error?.name === "AbortException";
+}
 
 export default function PdfViewer({ data, scale, onError }) {
-  const containerRef = useRef(null);
-  const [pageCount, setPageCount] = useState(0);
+  const [pages, setPages] = useState([]);
   const [renderState, setRenderState] = useState("loading");
 
   useEffect(() => {
     let cancelled = false;
-    const loadingTasks = [];
-    const renderTasks = [];
-    if (containerRef.current) containerRef.current.replaceChildren();
-    Promise.resolve().then(() => { if (!cancelled) { setRenderState("loading"); setPageCount(0); } return import("pdfjs-dist/legacy/build/pdf.mjs"); }).then(async (pdfjs) => {
-      if (cancelled) return;
-      pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
-      const loadingTask = pdfjs.getDocument({ data: new Uint8Array(data) });
-      loadingTasks.push(loadingTask);
-      const pdf = await loadingTask.promise;
-      if (cancelled) { await pdf.destroy(); return; }
-      setPageCount(pdf.numPages);
-      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber += 1) {
-        if (cancelled) break;
-        const page = await pdf.getPage(pageNumber);
-        const viewport = page.getViewport({ scale });
-        const wrapper = document.createElement("div");
-        wrapper.className = "pdf-viewer-page";
-        wrapper.style.width = `${viewport.width}px`;
-        wrapper.style.height = `${viewport.height}px`;
-        const canvas = document.createElement("canvas");
-        const ratio = window.devicePixelRatio || 1;
-        canvas.width = Math.ceil(viewport.width * ratio);
-        canvas.height = Math.ceil(viewport.height * ratio);
-        canvas.style.width = `${viewport.width}px`;
-        canvas.style.height = `${viewport.height}px`;
-        canvas.setAttribute("aria-label", `Página ${pageNumber} de ${pdf.numPages}`);
-        wrapper.appendChild(canvas);
-        containerRef.current?.appendChild(wrapper);
-        const context = canvas.getContext("2d", { alpha: false });
-        const renderTask = page.render({ canvasContext: context, viewport, transform: ratio !== 1 ? [ratio, 0, 0, ratio, 0, 0] : undefined });
-        renderTasks.push(renderTask);
-        await renderTask.promise;
-      }
-      if (!cancelled) setRenderState("success");
-      await pdf.destroy();
-    }).catch((error) => { if (!cancelled) { setRenderState("error"); onError?.(error); } });
-    return () => { cancelled = true; renderTasks.forEach((task) => task.cancel()); loadingTasks.forEach((task) => task.destroy()); };
-  }, [data, onError, scale]);
+    let loadingTask;
+    let pdfDocument;
+    Promise.resolve()
+      .then(() => { if (!cancelled) { setPages([]); setRenderState("loading"); } })
+      .then(() => import("pdfjs-dist/legacy/build/pdf.mjs"))
+      .then(async (pdfjs) => {
+        if (cancelled) return;
+        pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
+        loadingTask = pdfjs.getDocument({ data: new Uint8Array(data) });
+        pdfDocument = await loadingTask.promise;
+        if (cancelled) return;
+        const nextPages = [];
+        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+          nextPages.push(await pdfDocument.getPage(pageNumber));
+        }
+        if (cancelled) return;
+        setPages(nextPages);
+        setRenderState("success");
+      })
+      .catch((error) => {
+        if (!cancelled && !isCancellation(error)) {
+          setRenderState("error");
+          onError?.(error);
+        }
+      });
 
-  return <div className="pdf-viewer" ref={containerRef} aria-busy={renderState === "loading"}>{renderState === "loading" ? <p className="pdf-viewer-status">Carregando pré-visualização...</p> : null}{renderState === "error" ? <p className="pdf-viewer-status">A pré-visualização não pôde ser carregada.</p> : null}{renderState === "success" ? <span className="sr-only">{pageCount} páginas</span> : null}</div>;
+    return () => {
+      cancelled = true;
+      const cleanup = async () => {
+        try {
+          if (loadingTask) await loadingTask.destroy();
+          else if (pdfDocument) await pdfDocument.destroy();
+        } catch {
+          // Cleanup is best effort during document replacement or Strict Mode.
+        }
+      };
+      void cleanup();
+    };
+  }, [data, onError]);
+
+  return <div className="pdf-viewer" aria-busy={renderState === "loading"}>{renderState === "loading" ? <p className="pdf-viewer-status">Carregando pré-visualização...</p> : null}{renderState === "error" ? <p className="pdf-viewer-status">A pré-visualização não pôde ser carregada.</p> : null}{renderState === "success" ? <><span className="sr-only">{pages.length} páginas</span>{pages.map((page, index) => <PdfViewerPage key={index + 1} page={page} pageNumber={index + 1} pageCount={pages.length} scale={scale} onError={onError} />)}</> : null}</div>;
 }
