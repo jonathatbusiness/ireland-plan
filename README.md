@@ -100,3 +100,23 @@ Do not run production builds as a default validation step. Use `npm run build` o
 The `docs/` folder contains planning and editorial source material and is ignored by Git.
 
 Generated OG images should be placed under `public/assets/og/` using the paths already referenced by the articles.
+
+## Business analysis behind it
+
+Plano Irlanda addresses a fragmented information problem: people planning a move to Ireland with European citizenship must piece together guidance on documentation, work, housing, cost of living and recruitment from scattered sources. The solution organises that research into a structured, guided journey — themed categories, practical checklists and reference content — and extends into a CV builder that turns a candidate's experience into an ATS-friendly document for the Irish job market.
+
+The business analysis work behind the product includes:
+
+- **Requirements analysis** — defining what a prospective migrant needs to decide and prepare at each stage, and structuring the content and tools around those needs.
+- **Business rules** — encoding recruitment conventions (for example, ATS-friendly CV structure and section ordering) and editorial rules into the guided flows.
+- **User-journey and process design** — sequencing guidance from initial research through documentation, job search and settlement, so each step follows a clear process rather than isolated articles.
+- **Content governance** — sources, update dates and editorial standards are documented above so guidance stays traceable and maintainable.
+
+Live site: https://imigrar-irlanda.vercel.app/
+
+## Author
+
+Jonatha L Teixeira — Business Analyst working in digital transformation, organisational change management and process improvement.
+
+- Portfolio: https://jonatha-teixeira-portfolio.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/jonatha-l-teixeira-jlt/
